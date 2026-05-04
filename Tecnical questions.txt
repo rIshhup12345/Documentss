@@ -1,0 +1,635 @@
+
+
+
+
+Print an Array?
+Sum of Array Elements?
+merge and the sort an array?
+find max or min in an array?     max<a[i] or min>ar[i]
+int ar[] = {11,2,3,2,3,4,5,4,15,6};
+		
+		int max=ar[0]; int min = ar[0];
+		
+		for(int i=0;i<ar.length;i++) {
+			if(ar[i]>max) {
+				max=ar[i];
+			}
+			if(ar[i]<min) {
+				min=ar[i];
+			}
+		}
+		System.out.println(max +" "+min);
+		
+Find second largest and smallest element?
+reversea an array 
+Search for an Element in an array
+find a missing number in an array   it have sorted array then we use this  n+(n+1)/2
+Copy elements from one array to another.
+Check if Array is Sorted
+Swap First and Last Elements
+Array is sorted in Asending order
+
+Find Missing Numbers with Duplicates & Unsorted Array
+find for Duplicate Elements in an Array
+Remove  Duplicate Elements in an Array
+
+
+//		***Swap two number with third variable    or without third variable
+
+		a=5 ,b=8
+
+	a=a^b   5^8
+	b=b^a   8^5^8    =5
+	a=a^b    5^8^5   =8
+	--------------------------
+
+		a=a+b;
+		b=a-b;
+		a=a-b;
+		
+		System.out.println(a +" "+b);
+
+		--------------------
+		int a=10 , b=20;
+		
+		a=(a+b)-(b=a);
+	
+		System.out.println(a +" "+b);
+		
+		
+-----------------------------
+
+You’re looking to remove adjacent duplicate characters repeatedly from the string "abbaca".
+Expected output: ca
+Explanation:
+
+"abbaca" → remove "bb" → "aaca"
+"aaca" → remove "aa" → "ca"
+
+public class RemoveAdjDuplicates {
+    public static String removeDuplicates(String s) {
+        StringBuilder sb = new StringBuilder();
+        for (char c : s.toCharArray()) {
+            int len = sb.length();
+            if (len > 0 && sb.charAt(len - 1) == c) {
+                sb.deleteCharAt(len - 1); // pop
+            } else {
+                sb.append(c); // push
+            }
+        }
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        String input = "abbaca";
+        System.out.println(removeDuplicates(input)); // ca
+    }
+}
+
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String s = "abcabcabc";
+
+        // Unique chars in insertion order
+        Set<Character> unique = new LinkedHashSet<>();
+        Map<Character, Integer> freq = new LinkedHashMap<>();
+
+        for (char c : s.toCharArray()) {
+            unique.add(c);
+            freq.put(c, freq.getOrDefault(c, 0) + 1);
+        }
+
+        System.out.println("String length: " + s.length());     // 9
+        System.out.println("Unique chars: " + unique);           // [a, b, c]
+        System.out.println("Unique count: " + unique.size());    // 3
+        System.out.println("Frequencies: " + freq);              // {a=3, b=3, c=3}
+    }
+}
+
+
+
+
+
+
+---------------------------------------------------
+Print an String?
+Print only Upper case letter in a string         // Character.isUpperCase(ch);
+Print only Lower case letter in a string         //Character.isLowerCase(ch);
+Count only Upper case letter in a string         // count++;
+Count only Lower case letter in a string         //count++;
+we have this String "Hello12 Worl56d";       do this           //  1256Hello World
+Remove spaces in a string                    if(!Character.isWhitespace(ch)) //  or  // if(ch!=' ') {     or String result = str1.replaceAll(" ","");            //"Hel lo Worl d";  //  HelloWorld
+Convert Lower to upper and upper to lower    //Hello World        //hELLO wORLD          Character.toUpperCase(ch);     , Character.toLowerCase(ch);
+Reverse a String                          												 for(int i=s.length()-1;i>=0;i--)
+convert String to array and print                     		char [] s = chr.toCharArray();
+Write a program to find the first non-repeated character in a string. **IMP**    String str = "sewiss";          if (str.indexOf(c) == str.lastIndexOf(c)) {   First non-repeated character: e               
+How to check if a string is a palindrome?
+Q. count occurrence of word     heck in javalearning in last 
+Q. Find Duplicate in a String
+Find occurrence 
+find first reperting charchter in string ?    abccdeef    c answer 
+
+find Longest Substring Without Repeating Charcters
+Q. how to merge two Unsorted list  and sort them
+
+-------------------------------------------------------
+merge and sort two arraylis
+find duplication element in a list or remove element in a list 
+find command element between two list    
+list1 = 1,2,3,4,5,6    
+list2 = 1,2,3,8,9,7
+
+list.stream().filter(list2::contains).toList();           out 1,2,3
+
+Merge all 1 to the end of the arry   ar[]=1,2,3,4,1,3,1,5,1,6,7         output = 2,3,4,3,5,6,7,1,1,1
+ 
+find fequency of element   string and array bot is given in this code 
+
+	    String s = "Rishabh Upadhyay";
+//		int a[] = {1,2,3,4,5,5,6,6,7,7};
+		//Map<Integer ,Integer> map = new HashMap<>();
+
+		char a[] = s.toCharArray();
+		Map<Character ,Integer> map = new HashMap<>();
+		
+		for(int i=0;i<a.length;i++) {
+			if(map.containsKey(a[i]) ) {
+				map.put(a[i], map.get(a[i])+1);
+			}
+			else {
+				map.put(a[i], 1);
+			}
+		}
+		System.out.println(map);
+		
+ 
+
+--------------------------------
+Angular questions and JS and Jquery 
+hooks life cycle?
+diff bt ngon or ngonchage?
+what are directivs and its type?
+have you ever create a custome directive if yes provide me the steps how we 
+how we share the data among the componant and how many ways to do this   or ngrx kya hota h?
+what is real and pipe map switch map ye sb kya hai fockgen kya hai for api k liye use krte hai syd
+what is your responcipity and roles in your currecnt project a?
+what is intersepter 
+what is lasy loading work help we use authguard ,resolve , childctive
+
+
+
+
+how we handle heigh cup utilization 
+
+
+How does stream process object internally
+
+Q.print second largest number using stteam
+Q fequency of char using stream
+
+Q we have string  we have to print only palndrome stream 
+
+List<Integer> list  = new ArrayList<>(Arrays.asList(1,2,3,4,5,6,7));
+List<Integer> list2 = new ArrayList<>(Arrays.asList(1,2,3,4,5,6,7));
+
+//list.addAll(list2); // OK
+//for (Integer i : list) {
+//    System.out.print(i);
+//}
+List <Integer> streams = Stream.concat(list.stream(), list2.stream()).distinct().toList();
+System.out.println(streams);
+
+--------------
+JWT 
+
+_________________PERSISTENT______________
+How many thread will open for paralell stream and how aralel stream internal work?
+
+
+
+how you hndle global handle exception in spring boot     three annotation  class level controlleradvice,@exceptionhanlder , @response
+
+
+
+
+****************************************JAVA Technical Coding Question ****************************************************
+
+1. factorial of a Number         5 = 5 * 4 * 3 * 2 * 1     = 120
+
+        int num = 5;
+		int fact = 1;
+		
+		for(int i=1; i<=num;i++) {
+			fact = fact*i;
+		}
+		System.out.println(fact);
+		
+		Ans 120
+		
+
+2. Check Prime number                 3  5   7  11   divisible by itself  
+
+        int num = 7;
+		int temp=0;
+		for(int i=2;i<=num-1;i++) {
+			if(num%i==0) {
+				temp = temp+1;	
+		  }
+		}	
+		if(temp==0) {
+			System.out.println("Number is  prime");
+			 
+		}else {
+			System.out.println("Not Number is prime");
+		
+		}
+		
+		    
+		     
+		
+
+3. Fibonacci Series                  0 , 1 , 1, 2, 3,5,8,        means 0+ 1     1+1  1+2    
+
+        int a= 0;
+		int b=1;
+		int c;
+		for(int i=0;i<10;i++) {
+			
+			c= a+b;
+			System.out.println(c);
+			a=b;
+			b=c;
+		}
+
+4. Check Palidrome number                      121     343     565    
+    
+        int num = 120;
+		int temp = num;
+		int rev=0;
+	    int rem;
+	    
+	    while(temp!=0) {
+	    	rem=temp%10;
+	    	rev = rev*10+rem;
+	    	temp=temp/10;
+	    }
+	    if(num==rev) {
+	    	System.out.println("Palindrom Number ");
+	    	}else {
+	    		System.out.println("Not Palindrom Number ");
+	    	}
+
+5. Armstrong number 
+ 
+6. Sub of Digit 
+ 
+7. Check Even and Odd number
+ 
+    if(num%2==0){
+	System.out.println("number is Even Number")
+	}
+	else{
+		System.out.println("number is odd Number")
+
+	}
+	
+
+
+9. Swap number with or without variable
+
+with third variavle
+		int a=10;
+		int b=20;
+		
+		int temp =a;
+		a=b;
+		b=temp;
+
+    
+	 
+     without third variable 
+        a=a+b;
+		b=a-b;
+		a=a-b;
+
+10. largest number in array 
+
+11. second largest in array
+
+12. Reverse String 	
+
+13. How to remove spical character in String?
+
+14. WE have two Array and we have to print A1 B2 C3
+	public class CombineArrays {
+    public static void main(String[] args) {
+        String[] letters = {"A", "B", "C"};
+        int[] numbers = {1, 2, 3};
+ 
+        for (int i = 0; i < letters.length; i++) {
+            System.out.print(letters[i] + numbers[i] + " ");
+        }
+        // Output: A1 B2 C3 
+    }
+	}
+
+
+
+Array Questions
+
+Find missing number in Array;
+
+         int a[] = {1,2,3,4,5,7};
+        
+        int arrlength = a.length+1;
+        
+        int sumcount = arrlength * (arrlength + 1)/2;
+        
+        int temp = 0;
+        
+        for(int i=0;i<a.length;i++){
+          temp = temp + a[i];
+          
+        }
+        
+        System.out.println(sumcount-temp);
+
+
+2.Given a sorted array, return the index of a given value, or -1 if the element cannot be found.
+
+ int a[] ={1,2,3,4};
+      
+      int num = 2;
+      
+      int ans = -1;
+      
+   for(int i=0;i<a.length;i++){
+  if(a[i] == num){
+    ans = i;
+  } 
+   }
+System.out.println(ans);
+
+3.Find the Largest and Smallest Elements in an Array 
+	    
+		      int a[] = {1,2,3,4,5};
+     
+     int largest = a[0];
+     int smallest = a[0];
+     
+     for(int i=0;i<a.length;i++){
+       if( a[i] > largest ){
+         largest = a[i];
+       }
+       if(a[i]<smallest){
+         smallest=a[i];
+       }
+     }
+      System.out.println(largest +" "+ smallest);
+
+
+4.  Reverse an array
+
+         int a[] = {1,2,3,4,5};
+
+ 
+  for(int i=a.length-1;i>=0;i--){
+  System.out.println(a[i]);
+}
+
+
+5. Check for Duplicate Elements in an Array
+      
+     int a[] = {1,2,3,4,4,5};
+     
+     int temp=0;
+     
+     for(int i=0 ;i<a.length;i++){
+       for(int j=i+1;j<a.length;j++){
+         if(a[i]==a[j]){
+           temp = a[i];
+         }
+       }
+     }
+     System.out.println(temp);
+	 
+6. Find the Sum of All Elements in an Array
+
+ 
+    int a[]  = {1,2,3,4,5};
+	
+	int sum = 0;
+	
+	for(int i=0; i<a.length; i++){
+	
+	 sum = sum+a[i];
+	 
+	 }
+	 System.oyt.println(sum);
+          
+  7. Count Even and Odd Numbers in an Array   
+  
+    int a[]  = {1,2,3,4,5};
+       int temp=0;
+       for(int i=0;i<a.length;i++){
+         if(a[i]%2!=0){
+           temp = a[i];
+           System.out.println(temp);
+          
+         }
+       }
+	   
+	8.    String  s = "ab21cd34";
+			output = ["abcd","1234"
+			
+
+
+====================String 
+
+package ArraysDSA;
+
+public class StringssDsa {
+
+	public static void main(String[] args) {
+//		String s = "Hello World";
+//		for(int i=0;i<s.length();i++) {
+//			char c = s.charAt(i);
+//			System.out.print(c);
+//
+//		}
+		
+		
+//		String s = "Hello World";               //  HW
+//		for(int i=0;i<s.length();i++) {
+//			char c = s.charAt(i);
+//			if(Character.isUpperCase(c)) {
+//			System.out.print(c);
+//			}
+//		}
+		
+		
+//		String s = "Hello World";               //  elloorld
+//		for(int i=0;i<s.length();i++) {
+//			char c = s.charAt(i);
+//			if(Character.isLowerCase(c)) {
+//			System.out.print(c);
+//			}
+//		}
+		
+		
+//		String s = "Hello World";               //  2
+//		int count = 0;
+//		for(int i=0;i<s.length();i++) {
+//			char c = s.charAt(i);
+//			if(Character.isUpperCase(c)) {
+//				count++;
+//			}
+//		}
+//		System.out.println(count);
+		
+//		//Q6
+//		String s = "Hello World";               //  HW
+//		String snew = "";
+//		for(int i=0;i<s.length();i++) {
+//			char c = s.charAt(i);
+//			if(Character.isUpperCase(c)) {
+//				snew = snew+c;
+//			}
+//		}
+//		System.out.println(snew);
+		
+		
+		//Q7
+//				String s = "Hello12 Worl56d";               //  1256Hello World
+//				String num = "", ch = "";
+//				for(int i=0;i<s.length();i++) {
+//					char c = s.charAt(i);
+//					
+//					if(Character.isDigit(c)) {
+//						num = num+c;
+//					}else {
+//						ch = ch+c;
+//					}
+//				}
+//				
+//				System.out.println(num+ch);
+		
+		
+////		Q8
+//		String s = "Hel lo Worl d";               //  HelloWorld
+//		String num = "";
+//		for(int i=0;i<s.length();i++) {
+//			char c = s.charAt(i);
+//			
+//			if(!Character.isWhitespace(c)) {
+//				num = num+c;
+//			}
+//		}
+//		System.out.println(num);
+		
+		
+		//Q9
+//		String s = "Hello World";               //  hELLO wORLD
+//		String snew = "";
+//		
+//		for(int i=0;i<s.length();i++) {
+//			char c = s.charAt(i);
+//			
+//			if(Character.isUpperCase(c)) {
+//				snew = snew+Character.toLowerCase(c);
+//			}else {
+//				snew = snew+Character.toUpperCase(c);;
+//			}
+//		}
+//		System.out.println(snew);
+		
+		
+		
+		
+//		Q10
+//		String s = "Hello World";               //  dlroW olleH
+//		
+//		for(int i=s.length()-1;i>=0;i--) {
+//			char c = s.charAt(i);
+//			System.out.print(c);
+//		}
+		
+	
+		//Q11How do you convert a string to a character array?
+//		        String text = "Hello";
+//		        char[] charArray = text.toCharArray();
+//		        System.out.println(charArray);          // its work for string but not for int[]
+//
+//		        // Print each character
+//		        for (char c : charArray) {
+//		            System.out.println(c);
+//		        }
+
+//		  Q12 How do you remove white spaces from a string?	
+		
+//		String s = "Hello Rishabh";
+//
+//		String remmovespace = "";
+//
+//		for (int i = 0; i < s.length(); i++) {
+//			char c = s.charAt(i);
+//			if (c != ' ') {
+//				remmovespace = remmovespace + c;
+//			}
+//		}
+//		System.out.println(remmovespace);
+		
+		
+		
+		//Q13
+//		String s = "Hello WWorld";
+//		int count = 0;
+//
+//		for (int i = 0; i < s.length(); i++) {
+//			char c = s.charAt(i);
+//			if (c == 'W') {
+//				count++;
+//			}
+//		}
+//		System.out.println(count);
+
+//		Q14 Write a program to find the first non-repeated character in a string. **IMP**
+//		        String str = "sewiss";
+//
+//		        for (int i = 0; i < str.length(); i++) {
+//		            char c = str.charAt(i);
+//		            if (str.indexOf(c) == str.lastIndexOf(c)) {
+//		                System.out.println("First non-repeated character: " + c);
+//		                return;
+//		            }
+//		        }
+//
+//		        System.out.println("No non-repeated character found.");
+		 
+		
+		
+		//Q15 How to check if a string is a palindrome?
+		String s = "ABA";
+		String rev = "";
+		for (int i = s.length() - 1; i >= 0; i--) {
+			char a = s.charAt(i);
+			rev = rev + a;
+		}
+		System.out.println(s);
+		System.out.println(rev);
+		if (rev.equals(s)) {
+			System.out.println("yes");
+		} else {
+			System.out.print("no");
+		}
+
+		
+		
+		
+		
+	}
+
+}

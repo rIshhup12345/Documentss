@@ -1,0 +1,310 @@
+1. HR & Behavioral Questions
+Self-Introduction & Motivation
+
+Tell me about yourself
+Hello, my name is Rishabh Upadhyay. I am currently working at Capgemini with 3.8 years of experience as a Backend Developer.
+I have been working for the client Stallentis on a project called DigitalKD, which is a vehicle parts management system.
+My primary tech stack includes Java, Spring Boot, Microservices architecture, and SQL. 
+
+Why do you want to join Accenture?
+I want to join Accenture because of its strong work culture, good work‑life balance, and opportunities to work on global enterprise projects. 
+Accenture’s focus on learning, and modern technologies aligns well with my experience and long‑term career goals.
+
+Why are you leaving / switching your previous company?
+“I’ve been working at Capgemini for 3.8 years, and it has been a great learning experience.
+but now I’m looking for more challenging opportunities that align with my long‑term growth.
+and I feel it's the right time to push myself to the next level.
+
+Why should we hire you?
+Skills → Experience → Ownership → Value → Fit
+
+I have strong hands‑on experience in building scalable, secure, and production‑ready systems using Java, Spring Boot, and microservices.
+I focus not only on development, but also on performance optimization, reliability, and business impact.
+I continuously look for ways to improve system performance and code quality.
+My technical skills and experience are well aligned with this role.
+
+
+Teamwork & Communication
+How do you build good communication within the team?
+I keep my communication simple, clear, and consistent.
+I regularly update the team on my progress and immediately raise any dependencies or blockers.
+I encourage open discussions, value others’ ideas, and always maintain a polite and respectful tone, even under pressure.
+
+Have you worked with clients?
+Yes, I have worked closely with clients.
+We connect with users and stakeholders to understand requirements clearly.
+Based on the discussions, we prepare a TDD (Technical Design Document).
+We review the document with the client and proceed only after getting their approval.
+
+
+Have you helped / mentored juniors?
+Yes, I have mentored junior developers during three application migrations.
+I supported them with Java and MySQL upgrades, reviewed their work, and helped resolve issues.
+Whenever they faced technical challenges, I guided them with debugging and solution design.
+Through close guidance and ownership, we successfully delivered all the applications.
+
+Have you ever disagreed with a teammate or manager? What did you do?
+Yes, I have had disagreements in the past.
+I handle them through calm and open discussion, making sure I understand the other person’s perspective.
+I focus on facts, data, and project requirements rather than personal opinions.
+My priority is always what is best for the project and the team, not proving myself right.
+
+How do you handle conflicts?
+I handle conflicts by staying calm and professional.
+I first listen carefully to understand the other person’s perspective.
+I focus on facts, data, and project requirements, not on personal opinions.
+I discuss the issue openly and respectfully to find a common solution.
+My goal is always to resolve the conflict in a way that benefits the project and the team.
+
+If someone misbehaves with you or the team, how do you handle it?
+I always try to stay calm and professional.
+If someone behaves rudely or aggressively, I don’t react emotionally and try to understand the reason behind their frustration.
+I prefer to discuss the issue privately, not in front of the team, and clear the misunderstanding politely.
+If the behavior is serious or repeated, I escalate it respectfully to the manager or HR.
+My goal is always to maintain a healthy and positive team environment.
+
+How do you give feedback?d
+
+
+✅ 2. Deadline, Pressure & Work Management
+
+How do you handle deadlines and pressure?
+I break tasks into smaller pieces, prioritize critical task, 
+communicate early if there’s a risk, and stay focused on delivering quality code within timelines.”
+
+How do you handle tight deadlines?
+How did you ensure timely delivery of your tasks?
+How do you ensure code quality when deadlines are very short?
+
+
+What will you do if requirements change suddenly?
+I first understand the change clearly and its impact on the existing work.
+I clarify priorities with the business or manager to know what is most critical.
+I assess the effort and timeline impact of the new requirements.
+I realign tasks and plan accordingly with the team.
+I keep the manager and stakeholders informed about any risks or timeline changes.
+I focus on delivering the most important functionality first while maintaining quality.
+
+How do you handle delivery under pressure?
+I stay calm and focused and clearly understand what needs to be delivered.
+I break the work into smaller tasks and prioritize the most critical items first.
+I focus on simple, clean, and maintainable solutions instead of over‑engineering.
+I ensure basic quality checks, such as quick self‑review, logging, and testing of core flows.
+I communicate proactively with the team and manager if there are risks or dependencies.
+If needed, I deliver the core functionality first and plan improvements or refactoring after delivery.
+
+
+✅ 3. Failure, Challenges & Critical Situations
+
+Give an example of a critical issue you fixed
+One critical issue I fixed was a production problem where email notifications stopped working…
+
+Describe a challenging situation and how you handled it
+A challenging situation I handled was a production issue where email notifications stopped working…
+
+Have you faced any challenges in the project?
+Yes, I faced a challenge during the project when email notifications stopped working in production…
+
+Biggest challenge in the project
+stopped working due to expired SMTP credentials. I analyzed logs, identified the root cause, coordinated with the support team, 
+updated the configuration, and restored the functionality within one day, minimizing business impact.
+This experience improved my confidence in handling production issues.
+
+
+
+
+Tell me about a failure
+During the migration of three applications to production, we faced an issue in one application called A3C Tool after deployment.
+The application was down in production, and users were unable to download already‑uploaded files, which was a critical issue. My responsibility was to identify the problem and restore the application quickly.
+During migration, one developer had changed the file upload path, and upload was working correctly.
+However, for files that were already present earlier, the download failed because those files were available in a different path after deployment.
+Initially, everything seemed fine during testing, but this issue appeared only in production, which made it a failure in validation.
+I analyzed logs, verified file locations, and researched the issue.
+I implemented a data mounting approach, where the application checks and accesses files from both the old and new paths, ensuring backward compatibility.
+I tested the fix thoroughly and deployed it immediately.
+The application was restored within 1–2 hours of the production issue.
+Business impact was minimized, and users were able to download files successfully.
+This failure taught me the importance of considering existing data during migrations, validating production‑like scenarios, and having rollback‑safe solutions.
+
+Tell me about a tough technical decision you made
+like it a tough decision form me like if it is not working we have to do roll back.
+
+What was the most complex part of the system?
+
+
+✅ 4. Project Overview (DigitalKD)
+High-Level / Non-Technical
+
+Explain DigitalKD project (non-technical)
+“DigitalKD is a vehicle parts management system that helps manage the breakdown of vehicles into individual parts and their distribution across different regions.
+It supports workflows for assemblers, distributors, and suppliers, ensuring smooth coordination in the supply chain.
+The system improves efficiency by organizing large amounts of data and streamlining the process of parts handling and distribution.”
+
+What business problem were you solving?
+Which problem does your DigitalKD application solve (client & user perspective)?
+From the client perspective, DigitalKD solves the problem of manual vehicle‑parts tracking, slow distribution, and lack of real‑time inventory visibility.
+It provides a centralized and automated platform to manage the entire vehicle parts supply chain efficiently.
+This helps clients improve operational efficiency, tracking accuracy, and decision‑making.
+From the user perspective, DigitalKD makes it easy to search, filter, track, and distribute thousands of vehicle parts quickly.
+
+
+
+Your roles and responsibilities
+“As a Java Backend Developer, I analyze requirements, develop and enhance REST APIs using Spring Boot, handle API integrations, support testing and production issues, and collaborate closely with frontend and QA teams. I focus on delivering stable and scalable backend solutions that support long term business needs.”
+I focus not just on writing code, but on delivering reliable backend solutions that support business workflows and long term system stability.
+
+
+✅ 5. Java, Spring Boot & Core Backend
+
+Which version of Java and Spring Boot did you use and why?
+In the DigitalKD project, different modules evolved over time. 
+Some legacy components were originally built on Java 7 and Java 8. 
+However, for newer services and enhancements, we used Java 17 with Spring Boot 3 to take advantage of better performance, 
+security improvements, and long‑term support. MySQL 8.1.5 was used as the database, which is fully compatible with Spring Boot 3.
+
+How did you make the system faster using HashMap, ArrayList, LinkedList?
+What was used previously and what optimization gave 18% latency improvement?
+Performance optimization story (18% improvement)
+
+
+✅ 6. Microservices & Architecture
+
+Why did you choose microservices over monolith?
+How did different services communicate?
+How did you handle service-to-service communication failures?
+How did you handle failures?
+System failure & recovery scenario
+If you redesign the system today, what would you change?
+
+What changes are needed to handle millions of users?
+used multiple load balancer Load Balancer → Backend Server 1, Server 2, Server 3
+Use stateless authentication (JWT / token‑based auth)
+Use Redis / in‑memory cache
+Database is not hit for every request
+DB is used only when necessary
+Proper indexes on login fields (username/email)
+Use connection pooling
+Apply rate limiting per user/IP Block excessive login attempts
+Move non‑critical tasks to async processing (Kafka / queue)
+“We handle millions of logins by using load balancing, stateless authentication, Redis caching, 
+optimized database queries, async processing, and auto‑scaling, so the system remains fast and stable under high traffic.”
+
+
+
+✅ 7. Performance, Scalability & Concurrency
+
+How did you identify bottlenecks?
+What specific optimization techniques did you apply?
+
+
+✅ 8. Messaging & Event-Driven Architecture
+
+How did you use Kafka?
+How did you implement event-driven architecture?
+
+
+✅ 9. Database & Storage
+
+Why did you use AWS RDS?
+What alternatives did you consider?
+
+
+✅ 10. Security
+
+How did you implement SSL/TLS?
+What are common REST API security risks and how did you mitigate them?
+What is your approach to securing microservices?
+How did you secure payment integration?
+
+
+✅ 11. Payments & Transaction Consistency
+
+What happens if payment succeeds but booking fails?
+How did you ensure payment reliability?
+
+
+✅ 12. CI/CD, Quality & DevOps
+
+Explain your CI/CD pipeline using TeamCity 
+We use TeamCity to automate build, test, and deployment processes. Whenever code is committed, TeamCity builds the application, 
+runs tests, performs code quality and security checks, creates artifacts, and deploys them to target environments, ensuring faster and reliable releases.
+ 
+What issues did you face during deployment? Requirement understanging we will get the issue 
+
+How did SonarQube and Checkmarx improve your code?
+Using SonarQube for detecting bugs and code smells
+Fixing security vulnerabilities highlighted by Checkmarx
+
+
+Leveraged AWS EC2 for build
+ Elastic Compute Cloud
+EC2 stands for Elastic Compute Cloud. It provides scalable virtual servers in the AWS cloud to run applications.
+
+
+Yes, we also evaluated AWS Lambda, but for DigitalKD we primarily used EC2 because our services 
+run continuously and require more control. For constant workloads, EC2 is more cost‑effective and operationally suitable than Lambda.
+
+EC2 was a better choice because it allowed us to:
+Run persistent Spring Boot services
+Have full control over JVM, memory, and application configurations
+Optimize cost for steady workloads
+Integrate smoothly with CI/CD pipelines
+
+automation and deployment, improving scalability and performance.
+Postman 		and Swagger.
+API testing & 		validationAPI documentation & design 
+ SQL (RDS)
+ RDS
+Full Form:
+✅ Relational Database Service
+RDS stands for Relational Database Service. It is a managed database service in AWS that supports relational databases like MySQL, PostgreSQL, Oracle, and SQL Server.
+
+SSL	 Secure Sockets Layer  it is morden 
+TLS  Transport Layer Security   it is old
+Yes, basically we use SSL/TLS for certificate‑based authentication and secure communication between systems.
+we are doing http to https than we are used with putty perious we have pki  know we have stallentis
+ 
+
+Google Cloud Digital Leader             
+AZ900, Credential ID: 13C7C3379D91C9C1
+ 
+SQL/PL-SQL, Procedural Language/SQL
+ JUnit
+
+Used JUnit to write unit test cases for Spring Boot services to validate business logic and ensure code reliability.
+
+
+✅ MySQL / Oracle DB
+
+Worked with MySQL and Oracle databases for persistent data storage, writing optimized queries and managing transactional data.
+
+
+✅ Kubernetes
+
+Used Kubernetes to manage and deploy containerized microservices, ensuring scalability and high availability.
+
+
+✅ Jenkins
+
+Used Jenkins to automate CI/CD pipelines for building, testing, and deploying Java applications.
+
+
+✅ Scrum
+
+Worked in a Scrum environment with sprint planning, daily stand‑ups, reviews, and retrospectives.
+
+
+✅ Kanban
+
+Used Kanban methodology to manage continuous tasks with visual tracking and work‑in‑progress limits.
+
+
+✅ Waterfall
+
+Followed Waterfall methodology in projects with fixed requirements and sequential development phases.
+
+
+✅ Agile
+
+Developed applications using Agile methodology, enabling iterative development and faster feedback cycles.
+

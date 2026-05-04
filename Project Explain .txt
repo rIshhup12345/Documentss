@@ -1,0 +1,111 @@
+Project Explain 
+
+Here's a refined version of your project explanation, tailored for an interview setting:
+ 
+Project Overview: My project is called DigitalKd, which focuses on the management of vehicle parts, involving assemblers, distributors, and suppliers. The main goal is to streamline the process of handling direct vehicle purchases and distributing vehicle parts to various regions and countries.
+
+Project Workflow:
+
+Direct Purchases & Charges Management: When we directly purchase cars and other vehicles, there are several associated charges. To optimize this, our system manages the entire process of dividing each vehicle into its individual parts.
+Parts Distribution: The divided vehicle parts are then sent to different locations:
+Assemblers receive these parts and assemble the vehicles.
+Providers supply the necessary parts required for assembling.
+Distributors then manage the distribution of the assembled vehicles to various regions and countries.
+Data Management: The project handles extensive data related to: 
+Distributor & Provider: Manages the supply of parts to assemblers and the distribution of completed vehicles.
+Technical Stack: This project is developed in the Java domain, leveraging Java-based frameworks to ensure smooth processing and data handling.
+b
+  
+
+
+My name is Rishabh Upadhyay, and I have 2.4 years of experience as a Java Developer. 
+Currently, I am working at Capgemini in Mumbai. In my role, I have been involved in developing and
+maintaining various Java-based applications, collaborating with cross-functional teams to deliver 
+high-quality software solutions. 
+I am passionate about coding and always eager to learn new technologies and improve my skills. 
+I am excited about the opportunity to bring my expertise to your team.
+
+
+
+I am Rishabh Upadhyay, a Software Engineer with over 3 years of experience at Tata Consultancy Services (TCS).
+I have developed a wide range of software applications using technologies such as Java, PHP, HTML, and CSS. I possess strong knowledge of object-oriented programming and database management. My experience spans across various projects in web development and enterprise applications. I am committed to delivering high-quality work on time to meet and exceed customer expectations.
+
+
+
+
+
+Q1 Why do you want to leave your current company?
+I have gained valuable experience at Capgemini, working on Java and Spring Boot projects. 
+However, I am now looking for new challenges and opportunities to expand my technical skills, 
+work on innovative projects, and take on more responsibilities
+
+Q2  Why do you want to join our company?
+✅ Best Answer:
+"Infosys is known for its strong technical expertise in Java-based solutions. 
+I am particularly interested in how you work with Java, SpringBoot, and modern cloud platforms. 
+I believe my Java and Spring Boot experience aligns well with your projects, and 
+I am excited about the opportunity to contribute to and grow within your organization."
+
+Q3 What are your strengths?
+✅ Best Answer:
+✔ Technical Strengths: "I have strong skills in Java, Spring Boot, REST APIs, and SQL. 
+I am also experienced in optimizing backend performance and troubleshooting issues."
+✔ Soft Skills: "I am a quick learner, proactive, and work well in a team. 
+I always ensure quality in my code and documentation."
+
+Q4 What are your weaknesses?
+✅ Best Answer:
+"I sometimes spend too much time perfecting my code, which can slow me down. However, 
+I have been working on balancing efficiency and perfection by following agile development practices and 
+setting deadlines for myself."
+
+Q5 Where do you see yourself in 5 years?
+✅ Best Answer:
+"In 5 years, I see myself as a Senior Java Developer or Technical Architect, 
+leading high-performance teams and contributing to large-scale enterprise applications. 
+I also want to enhance my knowledge in cloud technologies and system design to build scalable solutions."
+
+Q6 What was your biggest challenge in your previous project?
+✅ Best Answer:
+"In one project, we faced performance issues with a Java-based application due to inefficient database queries. 
+I analysed the queries, optimized indexes, and used caching, which improved response time by 40%. 
+This experience taught me the importance of performance tuning and problem-solving under tight deadlines."
+
+ Q7 Why should we hire you?
+✅ Best Answer:
+"With 2+ years of hands-on experience in Java, Spring Boot, and Microservices, 
+I can quickly contribute to your projects. My problem-solving skills, ability to work in a team, and 
+eagerness to learn new technologies make me a strong candidate for this role."
+
+Q8 Tell me something about your current project?
+   Currently I am working DigitelKD Application which focuses on the management of vehicle parts, involving assemblers, distributors, and suppliers.
+   The Technology we are used Angular in frontend and java Spring Boot for Backend and SQl server for database. We are fallow Waterfall model.
+
+Q9 What are your roles and Responsibilities in your project?
+   My role is to estimate the requirement and then creating a design and Developing and unit test case with the team finally publish the changes in different        environments using git. Also I'm Supporting the production and live environment by fixing the bugs.
+
+1.Estimetion
+2.Design
+3.Developer
+4.Unit Test cases
+5.Deploymeny
+6.Bug Fixing
+
+Q10 Explain technical design of your project
+    My Project is Web API which has MVC architecture with the domain driven design and as a java developer we use dependency injection for injection for
+injecting services Entity to deal with the database  and xunit for unit test cases . we as follow solid principles to achieve loosely loosely coupled design.
+
+Q11 Rate yourself in technical Skill 1 to 10?
+    8 ya 9 not 10
+
+Q12 Suppose it is the delivery time. And therefor you have to work on weekends.
+    so see nobody likes to work on the  weekends and the extra towards nobody right.
+   So in It industry sometime we have less work and sometime we have extra work this is not just with Software industru
+   but it is true with every other industry also for example 
+ retail worker works on Sunday, accountant has to do extra work in the March and April financial months
+    so if need I will be there with the project at any point
+  
+ 
+
+
+ 

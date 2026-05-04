@@ -1,0 +1,104 @@
+what is feature flag means if we deploy in prod so  we deply feature flag or some useds then 50 the 100 check also on yt
+
+swap the vovles in a given strin ICecream      AceCreIm
+can a constructor can we private?
+
+diff btw block nad waiting
+diff bt runnable and callable 
+limitation of using syncronation methods and block and keywork?
+what is re-entrant lockand diff bt syncronation block?
+HashMap vs synchronize  map vs concurrent hashmap?
+diff between null vallues and null keys?
+
+
+what is vault and acuator refer menas ?
+
+diff betwnn git revert and git reset?
+
+String are immutable for serucrity purpose like it store file path , database connection and authenticaton, 
+Primary key vs Composite Key?
+
+
+
+what is dataConsistency & SAGA?
+diff between Rest vs Messanging?
+diff between security JWt & OAUTH2 and oauth?
+check two string is anagram or not   .   Listen       silent
+
+why microservice not share database?
+Microservices pattern    
+Api gataway , Circuite breaker , service discory , saga pattern and types,
+Strangler Fig pattern , CQRS pattern , Bulkhead , Retry patterns  /and when we sue is which patterm?
+How do microserves maintain data consistency?
+how do you handle diistrubuted truncations?
+how do you prevent duplicate message processing
+how do you versions APIs in microservices?
+how do you handle cascading failuers?
+how you manage fallback machnism?
+how you implement rate limiting?
+how you handle particle failure in distributed systems?
+how you handle when one microservics is down?
+how  would you design a springBoot API to handle large file uploads while keeping the system responsive?
+How does springboot  handle security by default?
+
+how would you optimize a query in a database with millions of rows?
+how do you convert a Monolith system into Microservices (without Breaking anything)?
+
+what is Idepotent in API      get, put , delete are Idepotent  but not Idepotent for post 
+
+Explian how you would optimize the performance of a springBoot Application
+What are the key considerations when desiding a microservices architechture?
+How do you design an API that Survives 1 million request per second?
+Describe a challenging project you worked on and how you resolved any issue?
+How do you priorities tasks when you working on multiple projects?
+How would you handle a situation where your team is facing continuous production issues?
+Why do you join my company?
+
+
+what is circular dependency in springboot
+in which situation would a spring Boot application switch between multiple database during runtime, and how would it work?
+how would you control bean injection Based on Condition?
+What is caching and  types of caching? which you use and how you used?
+if a springboot System needs data from an external REST service,how would you integrate it?
+we fatch data from database but  data s not present in data base hou would you handled it?
+database partiting vs Database shadding?
+
+
+findFirst() and findAny()  in java 8 
+
+
+Q you need to fetch all users  that belongs to a certain email domain.
+for example get everyone with an email ending in gmail.com
+how do you emplementing this using springboot data jpa?    it hav one feature Drived Query Method   like findByEmailEndingWith.
+
+Q what is EventListener annotation inside springboot?
+Q how you handle memory leak in java and springboot?
+Q How would you deploy a springboot application on a cloud platfrom and manage config for different environment?
+Q how you make              map object thread safe without using concurrent hashmap? 
+   MAP<Integer , Character> map = new HashMap<>();       so use collection.syncronizedMAp(map);
+
+Q how you  improve performance in springboot?
+Q how you handle large scale transactions?
+Q how do you add logs and how you use debugger in your applications ?
+Q undewsrtand all Springboot security flow ?
+Q how does ConcurrentHashmap handle concurrency? and what is concurrency?
+Q Q what is  thread Pool and Exceutor Framework?
+Q how you prevent deadlock?
+Q explain java grabege collection algorithum(g1,CMS,etc?
+Q How sprinboot Auto confirguration wor?
+Q Explain idempotency in APIS?
+Q how you monitor  production microservice?
+Q how you debug memory leaks in java applications?
+Q why TreeMap needs Comparable or Comparator?
+Q how you intration in your APIs?
+Q what is Cookies and Sessions?
+Q how you create a immutable list in java?
+
+
+Q chceck string is a rotation of another string ?
+Q find the Pivot index in an array?
+
+
+
+
+

@@ -1,0 +1,2109 @@
+All Java
+
+******Java Summery
+ ****What is JDk and JRE ?
+** object class is a parent class of all  classes in java;
+
+***How we create thread safe singletone in java
+** JMM java memory Model
+**
+
+
+1.Why is Java not a pure object oriented language?
+
+	Java is object-oriented, but not purely object-oriented because:
+
+	It uses primitive types.
+	It allows static members.
+	It has some non-object-oriented features for performance and simplicity.
+
+
+2.Difference between Heap and Stack Memory in java. And how java utilizes this.
+
+	**Stack Memory (Think: Temporary Workspace)
+	Used for storing temporary data like:
+	Method calls
+	Local variables (like numbers or strings inside a method)
+	Memory is automatically managed.
+	Each thread (like a task) gets its own stack.
+	Very fast but small in size.
+
+	🧾 Example:
+	When you call a method like addNumbers(), the variables inside it are stored in the stack.
+
+	**Heap Memory (Think: Big Storage Room)
+	Used for storing objects (like instances of classes).
+	Shared by all parts of the program.
+	Managed by Java’s Garbage Collector (cleans up unused objects).
+	Slower than stack but much bigger.
+
+	🧾 Example:
+	When you create an object like new Car(), it goes into the heap.
+	
+3.Pointers are used in C/ C++. Why does Java not make use of pointers?
+	understand from YT video 
+
+4.What do you understand by an instance variable and a local variable?
+
+	Instance Variable
+	An instance variable is a variable that belongs to an object (an instance of a class).
+	It is declared inside a class, but outside any method.
+	Each object has its own copy of the instance variable.
+
+	Local Variable
+	A local variable is declared inside a method, constructor, or block.
+	It is created when the method is called and destroyed when the method ends.
+	It is only accessible within that method.
+	
+5.What are the default values assigned to variables and instances in java?
+
+	There are no default values assigned to the variables in java.
+	they are assigned default values by the Java Virtual Machine (JVM),
+	but only for instance variables (i.e., variables declared at the class level).
+
+	Default Values for Instance Variables
+	 If it is numeric, then it will assign to 0.
+	If it is a boolean, then it will be assigned to false.
+
+	
+	Data Type	Default Value
+	byte			0
+	short			0
+	int				0
+	long			0L
+	float			0.0f
+	double			0.0d
+	char			'\u0000' (null character)
+	boolean			false
+	
+	*Object references (e.g., String, arrays, custom objects)	null
+	   If it is a reference, then it will be assigned to null.    
+
+	
+	❗ Local Variables Have No Default Values
+	If you declare a local variable (inside a method) and try to use it without initializing it, Java will throw a compile-time error.
+	We need to initialize the value before using it. Otherwise, it will throw a compilation error of (Variable might not be initialized). 
+
+
+6.Can you tell the difference between equals() method and equals operator (==) in Java?
+   
+    equals() 
+	equals is a method which is present in the Object class
+	This method is used for checking the equality of contents between two objects as per the specified business logic.
+         	
+	==    
+	It is a binary operator in Java.  		
+    It cannot be modified. They always compare the HashCode.
+	This operator is used for comparing addresses (or references), i.e checks if both the objects are pointing to the same memory location.
+ 
+7.Briefly explain the concept of constructor overloading
+   
+	Constructor overloading is the process of creating multiple constructors in the class 
+	consisting of the same name with a difference in the constructor parameters. 
+
+8. Can the main method be Overloaded?
+
+	Yes, It is possible to overload the main method. We can create as many overloaded main methods we want. 
+	However, JVM has a predefined calling method that JVM will only call the main method with the definition of - 
+
+     public static void main(string[] args)
+
+9. Explain the use of final keyword in variable, method and class.
+
+	final Variable
+	A final variable means its value cannot be changed once assigned.
+	It must be initialized only once
+
+	Final Method
+	A final method cannot be overridden by subclasses.
+	This is useful when you want to prevent changing the behavior of a method in child classes.
+
+	Final Class
+	A final class cannot be extended (i.e., no subclass can inherit from it).
+	This is often used for security or design reasons to prevent inheritance.
+
+
+12. Why is the main method static in Java? 	  
+
+	When you run a Java program, the Java Virtual Machine (JVM) looks for the main method to start the program:
+	The JVM does not create an object of your class to start the program.
+	So, the main method must be static, which means it can be called without creating an object.
+
+13. Can the static methods be overloaded?
+	Yes! There can be two or more static methods in a class with the same name but differing input parameters.
+
+14.Can the static methods be overridden?
+	No! Declaration of static methods having the same signature can be done in the subclass but run time polymorphism can not take place in such cases.
+	Overriding or dynamic polymorphism occurs during the runtime, but the static methods are loaded and looked up at the compile time statically. 
+	Hence, these methods cant be overridden.
+	
+15. 28. What is a ClassLoader?
+	Java Classloader is the program that belongs to JRE (Java Runtime Environment). The task of ClassLoader is to load the required classes and interfaces to the JVM when required. 
+	Example- To get input from the console, we require the scanner class. And the Scanner class is loaded by the ClassLoader.
+
+16. What part of memory - Stack or Heap - is cleaned in garbage collection process?
+	Heap
+
+17. Why is String Immutable in Java?
+	In Java, String is immutable, meaning once a String object is created, its value cannot be changed.
+	because some reason 
+	* Reduce Memory usages and improves performance
+	* Thread Safe becasue thread is immutabile 
+	* Performance 
+	
+	In Java, the String class is immutable, meaning once a String object is created, its value cannot be changed. 
+	This design choice offers several important benefits:
+
+	*	Memory Efficiency and Performance:
+	Java uses a String pool to store string literals. 
+	Because strings are immutable, multiple references can safely point to the same string object in the pool, reducing memory usage and improving performance.
+
+	*	Thread Safety:
+	Immutable objects are inherently thread-safe, 
+	as their state cannot be modified after creation. This eliminates synchronization issues when strings are shared across multiple threads.
+
+	*	Security:
+	Strings are widely used in sensitive operations like file paths, 
+	network connections, and class loading. Immutability ensures that these values cannot be changed once passed, enhancing security.
+
+	*	Caching and Optimization:
+	The JVM can cache hash codes of immutable strings,
+	which improves performance in operations like using strings as keys in hash-based collections (HashMap, HashSet, etc.).
+
+18. Why is the String Class final in Java?
+	In Java, the String class is declared as final, meaning it cannot be extended (inherited) by other classes.	
+	
+19. Difference Between String, StringBuffer, and StringBuilder in Java
+
+		
+	Feature	                        String	                         	StringBuffer	                             StringBuilder
+
+	Stroge							Heap and String pool				Heap 											Heap 
+	Mutability	     			 Immutable ❌							Mutable ✅										Mutable ✅
+	Thread-Safe?    			Yes ✅ 									Yes ✅ 										(Synchronized)	No ❌
+	Performance	Slow 		  (Creates new object on modification)		Moderate (Thread-safe but slower)			Fast (Not thread-safe)
+	Usage					When text should not change					When multiple threads 						 When working with single-threaded
+																	need modific
+																	ations							                  applications
+	
+
+20.	What is a singleton class in Java? And How to implement a singleton class?
+	Singleton classes are those classes, whose objects are created only once.
+	It ensures that no more than one object of the class exists in the JVM at any given time.
+	Simple and thread-safe.
+	
+	EXAMPLE
+	
+	public class Singleton {
+
+    // Step 1: Create a private static instance of the class
+    private static Singleton instance;
+
+    // Step 2: Make the constructor private so no other class can instantiate it
+    private Singleton() {
+        // private constructor
+    }
+
+    // Step 3: Provide a public static method to get the instance
+    public static Singleton getInstance() {
+        if (instance == null) {
+            instance = new Singleton(); // create instance if not already created
+        }
+        return instance;
+		}
+	}
+
+	For a class to be a true Singleton, you need the following:
+	Private Constructor: To prevent external instantiation.
+	Static Variable: A static variable to hold the one instance of the class.
+	Public Static Method: A public static method (often named getInstance()) to provide access to the single instance.
+	
+21. Using relevant properties highlight the differences between 
+										interfaces							 							 			abstract classes.
+	Availability of methods: Only abstract methods are available in interfaces, 							whereas non-abstract methods
+																											can be present along with abstract methods in abstract classes.
+	Variable types: 		Static and final variables can only be declared in the case of interfaces,		whereas abstract classes can also have non-static and non-final variables.
+	Inheritance: 			Multiple inheritances are facilitated by interfaces, 							whereas abstract classes do not promote multiple inheritances.
+	
+	Implementation: 		With the help of an abstract class, the implementation of an interface is easily possible. However, the converse is not true;
+
+22.	In Java, static as well as private method overriding is possible. Comment on the statement.
+	Static methods belong to the class rather than an instance of the class. Method overriding is based on dynamic method dispatch (runtime polymorphism),
+	which works with instance methods. Since static methods do not participate in polymorphism, they cannot be overridden.
+
+23. What are the differences between constructor and method of a class in Java?
+
+	🔹 Key Differences:
+     Feature								Constructor													Method
+	Purpose							Used to initialize objects								Used to define behavior of objects
+	Name							Same as the class name									Can be any valid identifier
+	Return Type						No return type, not even void							Must have a return type (can be void)
+	Invocation						Called automatically when an object is created			Called explicitly using object reference
+	Inheritance						Not inherited by subclasses								Inherited and can be overridden
+	Can be final?					❌ No — constructors cannot be marked final				✅ Yes — methods can be marked final to prevent overriding
+
+
+24. Why can't a constructor be final or Methods be Final?
+
+	A constructor cannot be marked as final because:
+	Constructors are not inherited by subclasses.
+	The final keyword is used to prevent overriding, which only applies to methods.
+	Since constructors cannot be overridden, marking them final is meaningless.
+   	A constructor cannot be marked as final because whenever a class is inherited, the constructors are not inherited. 
+	Hence, marking it final doesn't make sense. Java throws compilation error saying - modifier final not allowed here	
+	
+	A method can be defined as final but it cannot be overridden in its subclasses.
+
+
+25. Java works as “pass by value” or “pass by reference” phenomenon?
+		pass by value” means when we create a variable  A and B then assign value then 
+		A=8;
+		B=A;
+		B=9;
+		it will not affect the value of a but 
+		
+		pass by reference when we create a object from class A then 
+		A.object
+		B.object 
+		then when we change the value of a it will affect the value or B and Smae when we 
+		change the value of B then A value is also change.
+
+
+26.What is the ‘IS-A ‘ relationship in OOPs java?
+	It means "this class is a subclass of that class".
+	It is implemented using the extends keyword (for classes) or implements (for interfaces).
+	It helps in code reuse, polymorphism, and method overriding.
+
+	A Car IS-A Vehicle
+	A Cat IS-A Animal
+	A Manager IS-A Employee
+
+27.	Which among String or String Buffer should be preferred when there are lot of updates required to be done in the data?
+	When you need to perform a lot of updates or modifications to a string of text in Java, you should prefer StringBuffer over String.
+
+	Why?
+	String (Immutable)
+	Once a String is created, it cannot be changed.
+	Every time you modify a String, a new object is created in memory.
+	This is inefficient when doing many updates (like in loops or concatenations).
+	
+	🔹 StringBuffer (Mutable)
+	StringBuffer is mutable, meaning it can be changed without creating new objects.
+	It is faster and more memory-efficient for repeated modifications.
+	It is also thread-safe (synchronized), which is useful in multi-threaded environments.
+
+28.	What happens if the static modifier is not included in the main method signature in Java?
+	There wouldn't be any compilation error. 
+	But then the program is run, since the JVM cant map the main method signature, 
+	the code throws “NoSuchMethodError” error at the runtime.
+
+29. What happens if there are multiple main methods inside one class in Java?
+	The program can't compile as the compiler says that the method has been already defined inside the class
+
+30. Can you call a constructor of a class inside the another constructor?
+	Yes, the concept can be termed as constructor chaining and can be achieved using this().
+
+31. Why does the java array index start with 0?
+	It is because the 0 index array avoids the extra arithmetic operation to calculate the memory address.
+
+32.	Why can abstract classes have constructors if they cannot be instantiated directly in Java (or other OOP languages)?
+	Even though you cannot create an object of an abstract class directly, abstract classes can still have constructors because:
+	Constructors are used to initialize fields of the abstract class.
+	When a subclass inherits from the abstract class, the constructor of the abstract class is called when the subclass object is created.
+	This ensures that the common properties defined in the abstract class are properly initialized.
+	
+33.	What is Reflection in Java?
+	Reflection in Java is a powerful feature that allows a program to inspect and manipulate classes, methods,
+	fields, and constructors at runtime — even if you don’t know their names at compile time.
+	It is part of the java.lang.reflect package.
+
+
+
+34.	What is diff type of contol statment in java?
+	Decision making If,if-else&switch
+	looping statment while,do while & for
+	jump statment continue and return
+	
+	
+35. if it possible to have an abstract class without any abstract methods? Why would you do this?
+	Yes, it is absolutely possible to have an abstract class without any abstract methods in Java.
+	Even without abstract methods, an abstract class:
+	Cannot be instantiated (you can't create objects of it)
+	
+
+36. it is possible for an interface to extend an abstract class 
+	No, an interface cannot extend an abstract class in Java. Interfaces can only extend other interfaces.
+
+37. why cant an interface have a constructore
+	An interface cannot have a constructor because interfaces are not meant to instantiate objects directly.
+
+
+38. can we mark an abstact class as final?if not why
+	These two concepts are contradictory: an abstract class needs to be extended, while a final class cannot be extended.
+
+39. can an abstact class contain the final methods
+	Yes, an abstract class can contain final methods. In Java, an abstract class can have both abstract methods (which do not have a body and must be implemented by subclasses) 
+	and concrete methods (which have a body). Final methods are concrete methods that cannot be overridden by subclasses. 
+	So, you can declare final methods in an abstract class to prevent subclasses from modifying their behavior.
+
+
+******************Constructor**************************************************************
+
+	Is constructor inherited?
+    No, The constructor is not inherited.
+
+	Can you make a constructor final?
+	No, the constructor can't be final.
+
+	Can we overload the constructors?
+	Yes,    
+
+	we can not create class protected or private or static;
+
+	we create class  final,public,default;
+
+	Can we Use Both this() and super() in the Same Constructor?
+	No, we cannot use the this() and super() in the same constructor.
+
+	Can we override the static private final methods?
+	No, we can't override static methods. .....only override public
+	
+	what is constructor chaining with super class?
+  
+
+40. Method overloading and overriding ?
+ 
+ Definition: Method overloading means defining multiple methods in the same class with the same name but different parameters (type, number, or both).
+ 
+ Definition: Method overriding means redefining a method in a subclass that already exists in the parent class with the same name, return type, and parameters.
+ 
+	Feature						Overloading								Overriding
+	
+	Class Relationship			Same class							Subclass and superclass
+	Method Signature			Must be different					Must be the same
+	Return Type					Can be different					Must be the same
+	Polymorphism Type			Compile-time (static)				Runtime (dynamic)
+	Purpose						Increase method flexibility			Provide specific implementation
+  
+41. Diff btw static method , class , variable in jav?
+  	
+	
+	Feature								Static Variable					Static Method						Static Class
+	
+	Belongs to								Class							Class							Outer class
+	Accessed by							Class name						Class name						Outer class name
+	Object needed?							❌ No							❌ No							❌ No (for outer class)
+	Can access						Other static members				Static variables/methods		Static members of outer class
+	Use case							Shared data						Utility functions				Grouping helper classes
+	
+42. what is different acces specifiers used in java ?
+	
+	Access specifiers (or access modifiers) define the visibility or scope of classes, methods, and variables. 
+	Java has four main access specifiers:
+
+			Specifier						Scope
+		
+			public					Accessible from anywhere in the program.
+			protected				Accessible within the same package and by subclasses.
+			default	(No keyword) 	Accessible only within the same package.
+			private					Accessible only within the same class.
+	
+43. diff btw composition and inheritance?
+	Composition is generally preferred in modern design (favor composition over inheritance) because it promotes better modularity and flexibility.
+
+	
+			Feature					Composition															Inheritance
+			Definition				"Has-a" relationship (e.g., Car has-a Engine)				"Is-a" relationship (e.g., Dog is-a Animal)
+			Flexibility				More flexible, allows changing behavior at runtime			Less flexible, tightly couples classes
+			Reusability				Reuses functionality by delegation							Reuses functionality by extension
+			Coupling				Loosely coupled												Tightly coupled
+			Example					class Car { Engine engine; }								class Dog extends Animal {}
+	
+44. what is diomand problen in java how we solved it ?
+	
+	Java does not support multiple inheritance with classes to avoid this problem. Instead, it uses interfaces.
+	If two interfaces have the same default method, the implementing class must override it explicitly:
+	
+	
+	45. what is Markes interface all information how we create where it use wht it use ?
+	A Marker Interface in Java is a special type of interface that does not contain any methods or fields. 
+	It is used to mark or tag a class to indicate that it possesses a certain property or should be treated in a 
+	specific way by the Java runtime or frameworks.
+
+45. What is a Marker Interface?
+	An interface with no methods or constants.
+	Used to convey metadata to the JVM or frameworks.
+	Acts as a tag to signal that a class has a specific capability.
+
+✅ Examples of Marker Interfaces in Java
+				Interface							Purpose
+				
+				Serializable					Marks a class as serializable (can be converted to a byte stream).
+				Cloneable						Marks a class as cloneable using Object.clone().
+				Remote							Used in RMI to indicate remote communication.
+				Readable						Indicates a class can be read using a Reader.
+	
+
+46. How Many ways to create Object in java
+	1. Using new Keyword (Most Common)
+	2. Using Class.forName() and Reflection
+	3. Using clone() Method
+	4. Using ObjectInputStream (Deserialization) 
+	6. Using Factory Methods or Singleton Pattern
+	7. Using Lambda Expressions (for Functional Interfaces)
+	
+47  ****java memory leak and how can it happen?     also learn from google and yt
+
+		Memeory leaks occure
+		1. when an object that is no longer needed is referenced
+		2. when a program allocates memeory but not releases it
+		(prevent GC to reclaim memory - leads to more memory usage)
+		
+		how can it happen
+		1.Holding reference longer than needen Scanner,Connection ,Files
+		2.Not removing unused object from Map , List , Set.
+		
+        how can they be avoided?
+			Removing Unused Reference
+			Unregister Listeners   
+			Close the resource
+
+========================================================  OOP ========================================================== 
+
+                          Pillars of oop
+						  
+								
+		Encapsulation     inheritance         Polymorphis   Abtraction						
+			|
+		Data hiding		   |					|				|
+					    Single  			Overloading		Interface
+						Multiple 			Overriding		Abstract Classes
+						Hierarchical
+						 Hybrid
+						 
+						 xx Multiple
+						 
+						 
+						 
+		
+1.	Types of Inheritance java support?
+
+		
+===============================================      Exception    ==================================================
+
+ Exception handling 
+              
+** An exception is an event that disrupts the normal flow of a program.
+
+**	Throwable is a class in Java, not an interface.
+
+** 	It is the root class of the Java exception hierarchy, and all exceptions and errors in Java are subclasses of Throwable.
+
+*Java provides a structured way to manage these exceptions through 
+five key keywords:
+ try, catch, finally, throw, and throws.
+
+**yes we can create empty catch, finally;
+
+**we create  try with finally...try catch.....try catch finally 
+
+**we cannot create only try block because it Not allowed — must be followed by catch or finally
+
+1. Is it mandatory for a catch block to be followed after a try block?
+	NO
+
+2. What is the difference between Exception and Error?
+	Exception: Represents conditions that a program might want to catch and handle (e.g., IOException, NullPointerException).
+	Exception: Represents conditions that a program might want to catch and handle, such as input/output errors.
+
+	Error: Represents serious conditions that a program usually cannot recover from (e.g., OutOfMemoryError, StackOverflowError).
+	Error: Represents serious problems that applications typically cannot handle, such as system failures or resource exhaustion.
+
+3.	What is the difference between a Checked Exception and an Unchecked Exception?
+	Checked Exception: Checked at compile-time and must be either caught or declared in the method signature using throws. Examples: IOException, SQLException.
+	Unchecked Exception: Not checked at compile-time and occurs at runtime. It is a subclass of RuntimeException. Examples: NullPointerException, ArrayIndexOutOfBoundsException.
+
+4.	What are the key differences between throw and throws?
+	throws: Used to explicitly throw an exception from a method or block of code.
+	throw: Declares that a method may throw one or more exceptions, indicating that the caller must handle or further declare them.
+
+4. What is the difference between final, finally, and finalize?
+	final: A keyword used to declare constants, prevent inheritance, or prevent method overriding.
+	finally: A block that always executes after a try-catch, used for cleanup activities like closing resources.
+	finalize: A method called by the garbage collector before an object is destroyed, allowing for final cleanup.
+
+5. What is the use of the finally block?
+	The finally block is used to execute code regardless of whether an exception was thrown or caught. 
+	It's typically used for resource cleanup, such as closing files or releasing database connections.
+
+6. Can a finally block exist without a try block?
+	No, the finally block must be associated with a try block. It cannot exist independently without a try.
+
+7. Can we write multiple catch blocks for a single try block?
+	Yes, a single try block can be followed by multiple catch blocks, each designed to handle different types of exceptions.
+
+8. What happens if an exception is not caught?
+	If an exception is not caught, it propagates up the call stack. If it remains unhandled, the program terminates abnormally.
+
+9. What is Exception Propagation?
+	Exception propagation is the process by which an exception moves up the call stack from the point where it was thrown to where it is caught and handled.
+	If not handled in the current method, it moves to the caller method, and so on.
+
+10. Can we handle multiple exceptions in one catch block in Java?
+	Yes, starting from Java 7, multiple exceptions can be caught in a single catch block using the pipe (|) symbol to separate different exception types.
+
+11. What is the use of the throws keyword?
+	The throws keyword is used in a method signature to declare that the method might throw certain exceptions, obligating callers to handle or declare them.
+
+12. What is a Custom Exception?
+	A custom exception is a user-defined exception created by extending existing exception classes. 
+	It allows developers to define specific error conditions relevant to their application's context.
+
+13. Can we have try without catch but with finally?
+	Yes, a try block can exist without a catch block if it includes a finally block. This setup ensures that the finally block executes regardless of whether an exception occurs.
+
+14. What is the purpose of the Throwable class in Java?
+	Throwable is the superclass of all errors and exceptions in Java. 
+	It provides common methods for all exception types, such as retrieving error messages and stack traces.
+
+
+15. Can we throw an exception in a constructor?
+	Yes, constructors can throw exceptions. If an exception is thrown during object creation, the object is not instantiated, 
+	and the exception must be handled or declared.
+
+16. What happens if a catch block throws an exception?
+	If a catch block throws an exception, it propagates up the call stack like any other exception. 
+	The finally block, if present, still executes before the exception moves up.
+
+17. What is the difference between throw and throws with respect to propagation?
+	throw: Directly throws an exception at a specific point in the code, immediately halting the current execution flow.
+	throws: Declares that a method can pass an exception to its caller, allowing the exception to propagate up the call stack.
+
+18. How do you create a custom unchecked exception?
+	To create a custom unchecked exception, you extend the RuntimeException class. 
+	This type of exception does not need to be declared in a method's throws clause.
+
+20. Can a finally block modify the return value of a method?
+	Yes, a finally block can alter the return value of a method. 
+	However, doing so is discouraged as it can lead to confusing and unexpected behavior.
+
+21. Is it possible to catch an Error?
+	Technically, yes, you can catch an Error, but it's generally not recommended. 
+	Errors typically represent serious issues that are not intended to be handled by applications, such as OutOfMemoryError.
+
+ 
+22. we can create only one finally block
+	Yes, a try block can have only one finally block. You cannot have multiple finally blocks for a single try.
+
+23.can a static block throw an Exception
+
+23. Is it possible that the ‘finally’ block will not be executed? If yes then list the case.
+    Suppose we use System.exit() in the above statement.
+
+24  What is concurrentModificationException?-
+
+throwable is a parent class of exception & error;
+
+   ;;exception                                                           error
+
+   1 occure in programs                                        it occure in lack of system resource;
+ 
+   
+   2 recoverable                                                not recoverable
+
+
+   3 two types                                                 one type 
+                                       
+      ..Checked  (Complie time)                                 .Unchecked Exception (Run time)                           
+      ..Unchecked Exception (Run time)
+
+
+**  Check Hierachy of Exception class
+
+	java.lang.Object                     class 
+    └── java.lang.Throwable              class 
+        ├── java.lang.Exception  (Recoverable)  
+        │   ├── Checked Exceptions (IOException, SQLException, etc.)  
+        │   ├── Unchecked Exceptions (RuntimeException, NullPointerException, etc.)  
+        └── java.lang.Error  (Irrecoverable)  
+            ├── OutOfMemoryError  
+            ├── StackOverflowError  
+            ├── VirtualMachineError  
+ 
+*******************    IMP     *********************
+			Throwable
+│
+├── Error
+│   └── (OutOfMemoryError, StackOverflowError, etc.)
+│
+└── Exception
+    ├── RuntimeException
+    │   ├── NullPointerException
+    │   ├── ArithmeticException
+    │   ├── IndexOutOfBoundsException
+    │   ├── ArrayIndexOutOfBoundsException
+    │   └── etc.
+    │
+    └── Checked Exception
+        ├── IOException
+        │   ├── FileNotFoundException
+        │   ├── EOFException
+        │   └── etc.
+        │
+        ├── SQLException
+        ├── ClassNotFoundException
+        ├── InterruptedException
+        ├── NoSuchMethodException
+        └── etc.
+
+
+	=================================================
+	
+	In Java, all errors and exceptions are derived from the base class:
+
+java.lang.Object
+   └── java.lang.Throwable
+         ├── java.lang.Exception        // Recoverable conditions
+         │     ├── Checked Exceptions   // Must be handled or declared
+         │     │     ├── IOException
+         │     │     │     ├── FileNotFoundException
+         │     │     │     └── EOFException
+         │     │     ├── SQLException
+         │     │     ├── ClassNotFoundException
+         │     │     └── InterruptedException
+         │     │
+         │     └── Unchecked Exceptions // Runtime exceptions
+         │           └── RuntimeException
+         │                 ├── NullPointerException
+         │                 ├── ArithmeticException
+         │                 ├── IndexOutOfBoundsException
+         │                 ├── ArrayIndexOutOfBoundsException
+         │                 └── etc.
+         │
+         └── java.lang.Error            // Irrecoverable conditions
+               ├── OutOfMemoryError
+               ├── StackOverflowError
+               ├── VirtualMachineError
+               └── etc.
+
+
+			throw 
+		it throw an exception explicitly
+		basically we use throw keyword for custom exception(user define exception ) and unchecked exception;
+		it always present inside methods;
+		we can throw only one exception at a time;
+		it is followed by an instance(object)
+
+				throws
+
+		it is used to declare an exception
+		it is always used method signature;
+		we can handle  multiple exception using throws keyword  (Aerthematic nullpointer exception..etc)
+		it is followed by class; 
+  
+===============================================    Multitherading =================================================
+
+1.	What is multithreading in Java?
+	Multithreading is the process of executing multiple threads simultaneously to achieve parallelism and improve application performance. 
+	Each thread runs independently, sharing the same process resources.
+
+2.	What is Multi Tasking 
+	Performing multiple task at single time
+	it increase a performance of CPU
+	
+	2 Types
+   * Process based Multi Tasking
+   * Thread base Multi tasking 
+
+3. 	What is the difference between a Process and a Thread?
+							A program in execution	               				 A lightweight sub-task within a process
+							Each process has its own memory space				Threads share memory within the same process
+							Inter-process communication is slow	Threads		 	communicate easily within the same process
+							Heavyweight (takes more resources)					Lightweight (less memory, CPU usage)
+							process not depends on each 						thread depends on each other
+
+4.	How many ways to create Thread?
+		2 Ways
+		using Thread class  (extends thread class)
+		using Runnable interface (Java.lang)Package
+		
+		
+	   1  extends thread class    (class Test extends Thread)                   1. implements Runnable interface    (class Test Implements Runnable)
+	   2  overide run method		  ( public void run() )						2. overide run method		  ( public void run() )
+	   3. create object of a class  (Test t = new Test() )	   					3. create object of a class  (Test t = new Test() )	
+	   4. Start thread              ( t.start() )								4. Start method not present  ( Thread th = new Thread(t) 
+																				5. Start thread              ( t.start() )
+	   
+																			
+
+	   
+5. What is the difference between Runnable and Thread class?
+			Allows multiple inheritance (since Java supports single inheritance)	 Extending Thread prevents extending another class
+			More reusable (recommended approach)											Less reusable
+			Recommended for	Large applications										      Simple use cases
+
+6.	Thread life Cycle
+	thread created   ->  Runnable      ->  Running     ->  Dead
+					    |Sleep() , wait(),suspend() |
+						
+						
+*****  Runnable is a functional interface with only one method:
+*****  Thread class implement Runnable interface that why we can override run method.
+*****  We can not start two thread a a same time like this (t.start())
+															(t.start()) it will give error (IggegalThreadStateexception)
+****** Performing multiple task from single thread not possible not good (learn grom google)
+
+7.	what is Thread Sheduler.  also do one technical example
+	The Thread Scheduler in Java is a part of the JVM (Java Virtual Machine) that determines which thread 
+	should run next when multiple threads are in the ready-to-run state.
+	Since Java does not guarantee exact execution order, the scheduling decision is made by the operating system and JVM.
+
+8. How many types of constructor in Thread class.
+
+9.How many types methods in Thread
+
+10. What is Daemon thread.
+    Deamon thread is a thread which is run in backgroung of another thread.
+	it provide service to the thread.
+	exmple  -> Garbage Collectore , finalize 
+	
+	2 methods 
+	setDaemon   it returen boolean value
+	isDaemon    
+	
+	daemon thread always create beform Start method;
+	it not it will give runctime exception IggegalThreadStateexception
+	
+	we can create two type of thread
+
+	user  thread  and deamon thread
+
+	Deamon thread  in java is a service provider thread that provides services to the user thresd;
+
+	garbage collection is the best example of deamon thread;
+	
+	   
+11. Can we make the main() thread a daemon thread?
+	In java multithreading, the main() threads are always non-daemon threads. 
+	And there is no way we can change the nature of the non-daemon thread to the daemon thread.
+
+12.	Difference Between sleep(), join(), and yield() in Java
+
+	Feature	      				sleep()			                    	join()														yield()
+	Definition				Pauses the thread for a specified time.	Makes a thread wait until another thread finishes.		Suggests the scheduler to pause the current thread and give CPU to another thread.
+	Belongs To				Thread class							Thread class												Thread class
+	Behavior				Thread goes to TIMED_WAITING state.		The calling thread goes to WAITING or TIMED_WAITING state.	Moves the thread back to RUNNABLE state, but execution depends on the scheduler.
+	Time-Based?				Yes, for a given time (sleep(ms)).		No, waits until another thread completes.					No, depends on the scheduler.
+	Lock Handling			Does NOT release the lock				Does NOT release the lock										Does NOT release the lock
+
+
+13.	What is Synchronization in java.
+	The main purpose of synchronization in Java is to resolve issues that arise in multithreading 
+	when multiple threads try to access the same shared resource simultaneously.
+
+	Synchronization is a technique used to control the execution of multiple threads such that only one thread can access a synchronized block or method at a time.
+	Without synchronization, if multiple threads access and modify shared data concurrently, 
+	it can lead to unexpected behavior or incorrect results. 
+ 
+	two type of Synchonization 
+	
+	Method level 
+	Block level it is faster than Method level Synchronization
+ 
+
+14.	Explain Synchronized keyword in java.
+	The synchronized keyword in Java is used to control access to blocks of code or methods in a multi-threaded environment. 
+	It ensures that only one thread can execute a synchronized block or method at a time, preventing race conditions and ensuring thread safety.
+
+15. what is wait and notifiey methods used for?
+
+16.	Why is Thread Safety Important?
+	In a multithreaded environment, multiple threads may try to:
+
+	Read and write shared variables
+	Modify shared data structures
+	Access shared files or databases
+	Without proper synchronization, this can lead to:
+
+	Race conditions
+	Data inconsistency
+	Unexpected behavior or crashes
+	
+17. Diff between Thread.sleep() and object.wait()?
+ 
+18  Implements thread using Lamda  with runnable interface(fucntionalInterface)
+ 
+===============================================  Interfaces in Jave ==============================================
+
+1. Core Java Interfaces (java.lang, java.util)
+
+	Interface	Description
+(Marker Interface)	Cloneable			Allows object cloning using clone() method.
+					Comparable<T>		Defines a natural ordering using compareTo(T obj).
+					Comparator<T>		Used to define custom ordering using compare(T o1, T o2).
+					Iterable<T>			Base interface for iterating over a collection using forEach loop.
+(Marker Interface)	Serializable		Marks objects that can be serialized (converted into a byte stream).
+					AutoCloseable		Allows automatic resource management using try-with-resources.
+					Runnable			Represents a task that can be executed by a thread.
+					Callable<V>			Similar to Runnable but can return a value
+
+2.	What is a Marker Interface in Java?
+	A marker interface is an interface that does not contain any methods or fields but serves as a tag to indicate 
+	some special behavior to the Java runtime or compiler. These interfaces are used to provide metadata to objects.
+
+3.	Why Use Marker Interfaces?
+	They allow runtime identification of objects.
+	Used by JVM and frameworks to grant special behavior to classes implementing them.
+	Provides a way to classify objects without adding methods.
+
+
+4. What is a Comparator in java?
+	Consider the example where we have an ArrayList of employees like( EId, Ename, Salary), etc. 
+	Now if we want to sort this list of employees based on the names of employees. 
+	Then that is not possible to sort using the Collections.sort() method. 
+	We need to provide something to the sort() function depending on what values we have to perform sorting. Then in that case a comparator is used.
+
+	Comparator is the interface in java that contains the compare method. And by overloading the compare method, 
+	we can define that on what basis we need to compare the values. 
+	
+	
+5.	What is Serialization in java;
+	Serializable is an interface is you to perform serialzation,
+	Serialization in Java is the process of converting an object's state into a byte stream so stored in a file and can we recreated later.
+	A class become a serilizable by implementing the serialzation interface.
+	Serialized object is a object  represent as sequence of bytes that includes object data ,object type , type of data store in the object.
+
+6.	What is deSerialization in java;
+    deSerialization is the process of deconstructind the object into byte stream.
+
+7.	explain objectinputStream and objectOutputStream  classes
+   objectinputStream  is ised to deSerialize objects.
+   objectOutputStream  is used for serialize  objects.
+   
+	
+8. what is Cloneable interface of java.lang package	
+	The Cloneable interface in the java.lang package is a marker interface used to indicate that a class 
+	allows its objects to be cloned—that is, to create a field-by-field copy of an object.
+	
+9 Why functional interface use?
+
+10 can you add new Methods to an existing interface?
+   yes using default methods.	
+   
+11. Diff bt Runnable and Callable interface?
+   
+======================================== String All Questions ====================================================
+
+	Java String Interview Questions (3 Years Experience)
+	Basic and Core Concepts
+
+Q1  What is the String pool in Java? How does it work?
+
+	The String Pool (also known as the intern pool) is a special memory region in Java's heap memory where String literals are stored.
+	String literals in Java are automatically added to the String pool.
+	If a new String literal is created and an identical String already exists in the pool, Java reuses the existing object instead of creating a new one.
+	This helps save memory and improve performance, especially when many identical strings are used.
+	
+	
+		String s1 = "hello";
+		String s2 = "hello";
+	
+	System.out.println(s1 == s2); // true (same reference from the pool)
+
+		Feature							Description
+		Location						Part of heap memory
+		Purpose							Save memory by reusing immutable strings
+		Automatic for literals			Yes
+		Manual for objects				Use .intern()
+		Immutable Strings				Makes pooling safe and efficient
+
+Q2  Explain the difference between String, StringBuilder, and StringBuffer.
+
+		
+	Feature	                        String	                         	StringBuffer	                             StringBuilder
+
+	Stroge							Heap and String pool				Heap 											Heap 
+	Mutability	     			 Immutable ❌							Mutable ✅										Mutable ✅
+	Thread-Safe?    			Yes ✅ 									Yes ✅ 										(Synchronized)	No ❌
+	Performance	Slow 		  (Creates new object on modification)		Moderate (Thread-safe but slower)			Fast (Not thread-safe)
+	Usage					When text should not change					When multiple threads 						 When working with single-threaded
+																	need modific
+																	ations							 applications
+	
+
+Q3  Are Strings immutable in Java? Why?        **IMP 
+
+	To modify a string, a new String object has to be created with the modified value, 
+	which may impact performance if there are frequent modifications. For situations requiring frequent modifications
+	
+	
+	
+Q4 How is String implemented internally in Java?
+	In Java, the String class is implemented as a final class in the java.lang package, and it is backed internally by a character array.
+	
+		
+		String s1 = "hello";
+		String s2 = new String("hello");
+
+		System.out.println(s1 == s2); // false (different objects)
+		System.out.println(s1.equals(s2)); // true (same content)
+
+	
+Q5  How do you compare two strings in Java? Explain equals() vs ==.
+
+		String s = "RISHABH";                    //using String literal it alwats create string pool 
+		String s2 = "RISHABH";
+		
+		String s3 = new String("RISHABH");       // using new keyword it always create new object in HEAP area
+        String s4 = new String("RISHABH");
+
+		
+		System.out.println(s==s2);             // check store address   true
+		System.out.println(s.equals(s2));     // check content         true 
+	
+		
+		System.out.println(s3==s4);            // check store address   Heap and  two object is create     false
+		System.out.println(s3.equals(s4));       // check store address    true content is same
+
+
+Q6  What happens when you concatenate two strings using + operator?
+
+	Java uses a StringBuilder (or StringBuffer in older versions) at runtime to perform the concatenation.
+
+			String a = "Hello";
+			String b = "World";
+			String c = a + b;
+			
+			String c = new StringBuilder().append(a).append(b).toString();     //  internally using this 
+			
+			** Why Use StringBuilder?
+			  Because String is immutable, every + operation creates a new object. 
+			  Using StringBuilder avoids creating multiple intermediate objects, making it more efficient.
+
+
+Q7  How can you convert a String to an integer? And vice versa?
+
+	== >>Convert String to int
+  1. Using Integer.parseInt()
+  
+    String str = "123";
+	int num = Integer.parseInt(str);
+	System.out.println(num); // Output: 123
+  
+  2. Using Integer.valueOf()
+	String str = "123";
+	int num = Integer.valueOf(str); // returns Integer object, auto-unboxed to int
+
+
+. == >>Convert int to String
+    1. Using String.valueOf()
+
+		int num = 123;
+		String str = String.valueOf(num);
+		System.out.println(str); // Output: "123"
+
+    2. Using Integer.toString()
+        int num = 123;
+		String str = Integer.toString(num);
+
+	
+Q8  How to reverse a string in Java? Show different ways.                                    //Technical Question
+	
+
+Q9  What is the difference between String.substring() and StringBuilder.substring()?
+	
+		String.substring(int beginIndex, int endIndex)
+			
+			Belongs to: java.lang.String
+			Returns: A new String object containing the specified substring.
+			Immutable: Since String is immutable, the original string is not modified.
+
+		Usage:
+			String str = "HelloWorld";
+			String sub = str.substring(0, 5); // "Hello"
+
+	
+		StringBuilder.substring(int start, int end)
+		
+			Belongs to: java.lang.StringBuilder
+			Returns: A new String object, just like String.substring().
+			Mutable Source: The original StringBuilder can still be modified, but the returned substring is immutable.
+	
+		Usage:
+			StringBuilder sb = new StringBuilder("HelloWorld");
+			String sub = sb.substring(0, 5); // "Hello"
+
+
+Q10  How do you check if a string contains a particular sequence or substring?
+       
+	    it is use for finding a word is  present in one string to another string 
+
+			String text = "Hello, world!";
+			String keyword = "world";
+
+			if (text.contains(keyword)) {
+			System.out.println("Substring found!");
+			} else {
+			System.out.println("Substring not found.");
+   		    }
+
+
+******************  Intermediate Level  *****************
+
+Q11  What are common methods of the String class you use frequently?
+	
+			
+	1.Searching and Matching
+			contains(CharSequence s) – Checks if the string contains a sequence.
+			indexOf(String str) – Returns the index of the first occurrence.
+            lastIndexOf(String str) – Returns the index of the last occurrence.
+            startsWith(String prefix) – Checks if the string starts with a prefix.
+            endsWith(String suffix) – Checks if the string ends with a suffix.
+            matches(String regex) – Checks if the string matches a regular expression.
+			
+    2.Substring and Modification
+            substring(int beginIndex) – Returns substring from index to end.
+            substring(int beginIndex, int endIndex) – Returns substring between indices.
+            replace(char oldChar, char newChar) – Replaces characters.
+            replaceAll(String regex, String replacement) – Replaces using regex.
+            trim() – Removes leading and trailing whitespace.
+			
+    3.Case Conversion
+            toLowerCase() – Converts to lowercase.
+            toUpperCase() – Converts to uppercase.
+			
+    4.Comparison
+            equals(Object another) – Compares two strings (case-sensitive).
+            equalsIgnoreCase(String another) – Compares ignoring case.
+            compareTo(String another) – Lexicographically compares two strings.
+			
+    5.Splitting and Joining
+            split(String regex) – Splits the string into an array.
+            join(CharSequence delimiter, CharSequence... elements) – Joins elements with a delimiter (static method).
+			
+    6.Length and Characters
+            length() – Returns the number of characters.
+            charAt(int index) – Returns the character at a specific index.
+            toCharArray() – Converts the string to a character array.
+			
+
+Q12 How do you convert a string to a character array?
+
+	
+        String text = "Hello";
+        char[] charArray = text.toCharArray();
+        System.out.println(c);               // its work for string but not for int[]
+
+        // Print each character
+        for (char c : charArray) {
+            System.out.println(c);
+        }
+
+		
+Q13 How does the intern() method work?
+
+	The intern() method in Java is used to manage memory more efficiently by storing only 
+	one copy of each distinct string value in a special memory area called the String Pool.
+	
+	
+
+        String s1 = new String("hello");
+        String s2 = "hello";
+
+        System.out.println(s1 == s2);              // false (different references)
+        System.out.println(s1.intern() == s2);     // true (same reference from pool)
+    
+		1.Checks the String Pool to see if an identical string already exists.
+		2.If it does, it returns the reference to the existing string.
+		3.If it does not, it adds the string to the pool and returns the reference to it.
+
+		
+Q14 How do you remove white spaces from a string?
+
+	     String s= "Hello World";
+         String space = "";
+         
+         for(int i=0;i<s.length();i++) {
+        	 char c = s.charAt(i);
+        	 if(c!=' ') {
+        		 space+=c;
+        	 }
+         }
+         System.out.println(space);
+
+Q15 Explain the concept of string immutability in the context of thread safety.
+		In Java, strings are immutable, meaning:
+
+		1.Once a String object is created, its value cannot be changed.
+		2.Any operation that seems to modify a string (like concat, replace, etc.) actually creates a new String object.
+
+ **Why is This Important for Thread Safety?
+
+		Multiple threads can safely share and read the same String object without synchronization.
+		Since the string's value cannot change, there's no risk of one thread modifying it while another is reading it.
+	
+        String shared = "Hello";
+
+        Runnable task = () -> {
+            System.out.println(Thread.currentThread().getName() + ": " + shared);
+        };
+
+        new Thread(task).start();
+        new Thread(task).start();
+    
+
+Q16 How do you split a string by a delimiter?
+
+	In Java, you can split a string by a delimiter using the split() method from the String class.
+	The delimiter is a regular expression (regex), so special characters (like ., |, *, etc.) must be escaped.
+
+
+	
+		String data = "apple,banana,orange";
+        String[] fruits = data.split(",");
+
+        for (String fruit : fruits) {
+            System.out.println(fruit);
+			}
+			// its print   apple banana orange
+
+Q17 How do you count occurrences of a character or substring in a string?
+
+	     String s= "Hello WWorld";
+         int count =0;
+         
+         for(int i=0;i<s.length();i++) {
+        	 char c = s.charAt(i);
+        	 if(c=='W') {
+        		 count++;
+        	 }
+         }
+         System.out.println(count);
+
+Q18 Explain the difference between trim(), strip(), and stripLeading().
+
+	✅ trim()
+		Removes leading and trailing ASCII whitespace (characters with code ≤ 32).
+		Does not handle all Unicode whitespace characters.
+		Available since Java 1.0.
+		
+		String s = "  hello  ";
+		System.out.println(s.trim());  // Output: "hello"
+
+
+	✅ strip()
+		Removes all Unicode whitespace from both ends of the string.
+		More Unicode-aware than trim().
+	Introduced in Java 11.
+	
+		String s = "\u2002hello\u2002";  // \u2002 is a Unicode whitespace
+		System.out.println(s.strip());  // Output: "hello"
+
+
+	✅ stripLeading()
+		Removes only leading (beginning) Unicode whitespace.
+		Also introduced in Java 11.
+	
+		String s = "   hello  ";
+		System.out.println(s.stripLeading());  // Output: "hello  "
+
+	
+Q19 What happens when you call new String("abc")?
+	
+	you are explicitly creating a new String object in the heap memory, even though the string "abc" already exists in the String Pool.
+
+🔍 What Actually Happens?
+		"abc" is a string literal, so it's stored in the String Pool.
+		new String("abc") creates a new object in the heap that is a copy of the pooled string.
+		
+		So, you now have:
+		One "abc" in the String Pool.
+		One "abc" in the heap, created by new.
+		
+
+****************Advanced / Practical Coding Questions **************************
+
+Q20 Write a Java method to check if two strings are anagrams. **IMP**
+
+Q21 Write a program to find the first non-repeated character in a string. **IMP**
+
+Q22 How to check if a string is a palindrome?
+
+		  String s = "ABA";
+	      String rev="";
+	      for(int i=s.length()-1; i>=0; i--) {
+	    	  char a = s.charAt(i);
+	    	  rev=rev+a;
+	    	  }
+	      System.out.println(s);
+	      System.out.println(rev);
+	    	  if(rev.equals(s)) {
+	    		  System.out.println("yes");
+	    	  }else {
+         System.out.print("no");
+	    	  }
+
+Q23 Find the longest substring without repeating characters. **IMP**
+
+Q24 How do you reverse words in a sentence (not characters)?
+
+Q25 How to count vowels and consonants in a string?
+
+Q26 Write a method to compress a string (like aaabb -> a3b2).
+
+Q27 Find all permutations of a given string.
+
+Q28 Explain the difference between mutable and immutable strings with examples.
+
+Q29 How do you remove duplicate characters from a string?
+
+Q30  Sort and string
+
+		String s = "BCGDTHSA";
+		
+		char rev ;
+		
+		char []arr = s.toCharArray();
+		
+		for(int i=0;i<arr.length;i++) {
+			for(int j=i+1;j<arr.length;j++) {
+				if(arr[i]>arr[j]) {
+					rev = arr[i];
+					arr[i] = arr[i];
+					arr[j]=rev;
+				}
+			}
+		}
+		System.out.println(new String(arr));
+
+Q 31 Diff Between StringBuffer object and StringBuilder object ?
+
+=========================================================    JAVA 8    ================================================
+
+
+diff bt @fuctional Interface and interface 
+
+ 
+Feature									Interface																	Functional Interface
+Definition						A blueprint for classes with abstract methods									A special type of interface with only one abstract method
+Methods							Can have multiple abstract methods												Must have exactly one abstract method
+Java 8+ Features				Can have default and static methods												Also supports default/static methods,but only one abstract method
+Purpose							Used for abstraction and multiple inheritance									Used primarily for lambda expressions and functional programming
+Examples						List, Map, Runnable																Runnable, Callable, Comparator, Predicate, Function
+Annotation						No special annotation needed													Often marked with @FunctionalInterface (optional but recommended)
+
+
+1. Why Java 8 is introduced.
+
+	Java 8 introduced for 
+	compact code,
+	(less boiler plate),
+	more readable and reusable 
+
+    Java 8 introduced features like lambda expressions and the Stream API that made code more concise and readable
+  
+2. What are new feature which got introduced in java 8?
+	Lambda Expression
+	Stream API
+	Default methods in the interface 
+	Static methods 
+	Functional Interface
+	optional
+	Method reference
+	Date API
+	NASHORN JAVASCRipt Engine
+	
+3.	What is lambda expression
+	Lambda expression is a new and important feature of Java
+	lambda expression is an  anonymous function (without name , return type and access modifier) it have one one lambda(->) symbole;
+	To provide the implementation of Functional interface.
+	Less coding. 
+
+	A lambda expression is a short block of code which takes in parameters and returns a value. 
+	Lamda expression is a anonymous function which have only parameter and body.       ( ) -> {  } 
+
+	without lambda expression
+	public void add(int a,int b){
+	 System.out.println(a+b):
+    }	 
+	
+	with lambda expression	
+	(a,b)->a+b;
+	
+4.	What is Functional Interface
+	Functional Interface is a interface whic have only one abstract methods but 
+	it can have n number of Static and defaults methods
+	
+	** Java provides built-in functional interfaces like Predicate, Consumer, and Function for common use cases.
+	
+5. How lambda expression and functional interface are releted	
+
+		@FunctionalInterface
+	interface Calculator {
+		int add(int a, int b);
+	}
+
+	public class LambdaDemo {
+		public static void main(String[] args) {
+        // Implementing Calculator using Lambda
+        Calculator sum = (a, b) -> a + b;
+        System.out.println("Sum: " + sum.add(5, 10));
+		}
+	}
+	
+6.	What is Methods reference in Java
+	Method reference is replcement of Lambda expression.
+	Java is a concise way to refer to an existing method without explicitly writing a lambda expression
+	
+7. Why use method references?
+	Improves code readability.
+	Avoids unnecessary lambda expressions.
+	Makes the code more concise and clean.
+	
+8. 	What is defaults Methods	
+	Defaults Methods its a methods when we create Defaults methods in interface then we dont need to override in Implemantations  classess
+	it is not necessary to override default methods.
+	
+9. Is Default Keyword one of the access Modifier?
+	The default keyword is used in interfaces to define default methods:
+
+		interface MyInterface {
+		default void show() {
+        System.out.println("Default method in interface");
+		}
+	}
+
+
+10. how to override default methods
+	Create an interface with a default method.
+	Implement the interface in a class.
+	Override the default method using the @Override annotation (optional but recommended).;
+
+11.  How Default methods in interface cope up with Diamond problem.
+	So when we have two interface  A and B which have same default method like 
+
+	default int m1()
+	
+	then when we override in class C the it will give diamond problem 
+	Class confuse which interface default methods we have override 
+	
+	* Solution 
+	interface name use super keyword then methods name 
+	 A.super.m1();
+	 
+12.	Why Static method introduce in java 8
+	Static methods are those methods whiout creating an object we can call it 
+	we have A interface which have m1() Static methods we can call it 
+		
+		interface A {
+    static int square(int x) {
+        return x * x;
+		}
+	}
+
+	public class Main {
+		public static void main(String[] args) {
+        System.out.println(A.square(5));   // Output: 25
+		}
+	}
+
+		
+
+12.	Are Static Methods available to implementing classes by Default
+	So we have a object of  a interface which have Static methods 
+	then we can call it using object " NO"
+	
+	static void m1()
+	
+	A obj = new A()
+	obj.m1()
+	no it will give error.
+	
+13. predefine Functional interfaces
+   * Predicate = Test() return boolean
+   * Function  = apply() return anything;
+   * Consumer  = accept() return nothing;
+   * Supplier  = get()  return anything;
+
+14. difference between Filter and Map
+
+
+15.	What are Stream in Java 8
+	it is used to do operations on collections of object 
+	like fitering mapping , Saerching shorting.
+
+16. Common Stream Methods in Java 8
+
+				Method						Description
+				
+                filter()	                Filters elements based on a condition (predicate)
+                map()	                     Transforms each element using a function
+                forEach()	                Performs an action for each element
+                collect()	                Converts the stream into a collection or other form
+                sorted()	                 Sorts the elements of the stream
+                distinct()                   Removes duplicate elements
+                limit()	                      Limits the stream to a given number of elements
+                skip()                        Skips the first N elements
+                reduce()	                   Reduces the stream to a single value using an accumulator
+                flatMap()	                   Flattens nested structures (e.g., List of Lists to a single List)
+                count()                       Returns the number of elements in the stream
+                anyMatch()                   Returns true if any element matches the predicate
+                allMatch()                   Returns true if all elements match the predicate
+                noneMatch()                   Returns true if no elements match the predicate
+                findFirst()                   Returns the first element (if present)
+                findAny()	                   Returns any element (useful in parallel streams)
+                peek()	                      Used for debugging; lets you see elements as they flow through the stream
+
+17. Difference Between filter() and map()
+		Feature								filter()																map()
+		Purpose					Selects elements based on a condition										Transforms each element
+		Input					A predicate (returns true or false)											A function (returns a new value)
+		Output					A stream with fewer or same number of elements								A stream with transformed elements
+
+Example	Use						Keep only even numbers														Convert names to uppercase
+
+
+Q18		Lamda Expression vs Method 
+	
+			A lambda expression is a short block of code which takes in parameters and returns a value. 
+			Lamda expression is a anonymous function which have only parameter and body.       ( ) -> {  } 
+	
+			A method have name, parameter ,body, return type and method is always belong to class or object.
+			
+			Feature								Lambda Expression															Method
+			Definition					A short, anonymous block of code that can be passed around				A named block of code that belongs to a class or object
+			Syntax						(parameters) -> { body }													returnType methodName(parameters) { body }
+			Name						No name (anonymous)																Has a name
+			Belongs to					Typically used in functional interfaces											Belongs to a class or object
+			Return Type					Inferred by the compiler														Explicitly declared
+			Use Case					Used for implementing functional interfaces (e.g., Runnable, Comparator)		Used for general-purpose logic and reuse
+			Introduced in				Java 8																			Since the beginning of Java
+			
+******************************************************Stream Technical questions *****************************************************************
+
+1. Find duplicate number in an array using Stream java 8     ***** IMP ****
+
+	we have two ways
+	
+	List<Integer> list  = Arrays.asList(1,2,3,4,5,5,4,6,,7,8);
+	
+	Set<integer> dup = list.stream().filter(n->Collections.frequency(list,e)>1).collect(Collectors.toSet());;
+	System.out.println(dup);
+
+  Another way 
+
+	List<Integer> list  = Arrays.asList(1,2,3,4,5,5,4,6,,7,8);
+	
+    Set<Integer> seen = new HashSet<>();
+  
+        Set<Integer> dup = list.stream()
+                               .filter(n -> !seen.add(n))  // If add returns false, the number is a duplicate
+                               .collect(Collectors.toSet());
+	System.out.println(dup);
+
+
+		List<Integer> list  = Arrays.asList(1,2,3,6,6,7,7,8);
+
+		
+		//first way
+		Stream s = list.stream().filter(i -> i%2 == 0);
+		s.forEach(x ->System.out.println(x));
+6
+		//Second way
+		list.stream().filter(i -> i%2 == 0).forEach(x ->System.out.println(x));
+		
+		// use map
+		list.stream().map(i->i*i).forEach(x->System.out.println(x));
+		
+//Q2   Add Two Number we use reduce 		
+				
+		Optional<Integer> numsum = list.stream().reduce((a,b)->(a+b));
+		System.out.println("Sum of all numbers are "+list+" = " +numsum.get());
+
+//Q3   find even number   we use filter
+		
+		List<Integer> even = list.stream().filter(n -> n%2 == 0).collect(Collectors.toList());
+		System.out.println("These are even numbers "+even);
+
+//Q4  Do square of numbers    we use Map
+		
+		List<Integer> square = list.stream().map(n->n*n).collect(Collectors.toList());
+		System.out.println("Square of Numbers " +list+" = " +square);
+		
+// Q5  find number Smaller than 5  
+		
+		List<Integer> smallnum = list.stream().filter(n-> n < 5).collect(Collectors.toList());
+		System.out.println("number is smaller than 5 are "+ smallnum);
+		
+//Q 	find duplicate number 
+		
+		Set<Integer> num = new HashSet<>();
+		Set<Integer> duplicate = list.stream().filter(n -> !num.add(n)).collect(Collectors.toSet());
+		System.out.println("Duplicate number are " + duplicate);
+		
+
+
+==========================================================Spring Boot ==========================================================================
+
+**   Spring booot is use  monolithic pattern 
+	Spring Boot can be used to build monolithic applications, but it also supports microservices architecture."
+	
+**  Single tone design partten
+
+**understand this  => API , EndPoint , HTTP Methods(GET,POST,PUT,DELETE,PATCH) , REST, SOAP, JSON , XML , Aunthentication , Authorization , API Key , Rate limiting , Pagination
+
+
+1.	 What is Spring Boot 
+	Spring Boot is an open-source Java framework that helps developers create web applications and microservices. 
+	It's an extension of the Spring Framework, which is a popular framework for enterprise-level applications
+
+	Rapid application development: Spring Boot provides a preconfigured view of the best configuration to use with the Spring platform 
+	Convention over configuration: Spring Boot uses a software design paradigm that reduces the amount of configuration needed 
+	Autoconfiguration:Spring Boot automatically creates settings for your application 
+	Dependency injection:Spring Boot uses dependency injection to simplify integration with other Java frameworks 
+	Database transaction management: 
+
+2. 	Key Features of Spring Boot:
+	Auto-Configuration:	Spring Boot automatically configures components based on classpath dependencies, reducing the need for manual configuration.
+	
+	Embedded Servers:Comes with Tomcat, Jetty, and Undertow embedded, so you don’t need an external application server.
+	
+	Starter Dependencies:Provides Spring Boot Starters (e.g., spring-boot-starter-web, spring-boot-starter-data-jpa) to quickly set up common functionalities.
+	
+	Microservices Ready:Makes it easy to build REST APIs and microservices with built-in support for Spring Cloud.
+	
+	Production-Ready with Actuators :spring-boot-actuator provides built-in monitoring and health-check endpoints.
+	
+	Built-in Support for JPA & Hibernate:Easily integrates with databases using Spring Data JPA and ORM frameworks like Hibernate.
+	
+	Spring Security & Authentication:Supports security features like OAuth2, JWT, and Basic Authentication.
+
+3.	Why Use Spring Boot as a Java Developer?
+	Reduces Boilerplate Code – No need for extensive XML configuration.
+	Faster Development – Ready-to-use components save development time.
+	Easier Deployment – Can package as a JAR with an embedded server for quick deployment.
+	Scalability 
+
+
+4.	What are diffent Spring boot Component
+	Spring Boot provides multiple components to simplify Java development, including: 
+✅ Auto-Configuration
+✅ 	Embedded Servers
+✅ 	Spring Boot Starters
+✅ 	Spring Security & Actuator
+✅ 	Spring Data JPA for Databases
+✅ 	Spring MVC for Web Applications
+
+
+@@  Why Spring boot over Spring 
+
+@@  diff bt Spring MVC and SpringBoot
+
+@@   diff bt class level annotation and methods level annotation
+
+@@   what is lombock
+
+@@   how we use forigen key in springboot
+
+*****************8Annotations
+@SpringBootApplication      Combination of 3 annottion
+	Configuration			Marks the class as a Spring Boot configuration class
+	ComponentScan        It will scan components (@Controller, @Service, @Repository, etc.) in the same package and sub-packages.
+	Enable-configuration    Automatically configures Spring Boot based on the dependencies in pom.xml.
+							Example: If spring-boot-starter-web is present, Spring Boot configures an embedded Tomcat server.
+
+@Component  ->     It is used to mark a class as a spring bean  that will managed by Spring container
+
+@Autowired  ->  it is used to inject dependencies into a spring managed bean 
+
+@Service  -> it annotation is used to indicate the class is a service component in a class and which have business logic 
+
+@Restcontroller   -> it a combination of two anotation 
+
+@Controller    ->   masrk as a class it  a controller which is communicate with api
+@ResponseBody  ->  Automatically serializes responses to JSON/XML instead of returning a view.
+					 converts objects into JSON responses.
+					 
+@RequesMapping ->    it is used to map Specific url to method.Used to class as well as method level
+
+@Repository   ->    it indicate the class is a DAO 	.Mostly used for database logic
+
+
+ResponseEntity<T>  ->  is a powerful class in Spring Boot used to represent HTTP responses. It allows you to send:
+						Status Code (e.g., 200 OK, 404 NOT FOUND)
+						
+						1xx	Informational	"Processing request..."
+						2xx	Success	       "Request completed successfully."
+						3xx	Redirection	    "Resource moved to a new location."
+						4xx	Client Error	"Invalid request from the client."
+						5xx	Server Error	"Something went wrong on the server side."
+
+@Transactional -> 
+
+
+
+Q which type of dependence injection helps to create immutable classes
+
+	To create immutable classes, the best type of Dependency Injection is:
+	Constructor Injection
+
+
+
+Q Why Constructor Injection?
+
+	Constructor Injection ensures that:
+
+	All required dependencies are provided at the time of object creation.
+	The fields can be declared final, ensuring immutability.
+	You cannot change dependencies after the object is created.
+
+Q how many instance create of a bean by default
+	By default, only one instance of a bean is created in the Spring Framework.
+
+	The default scope is singleton.
+	This means Spring creates exactly one instance per Spring container.
+	All requests for that bean will return the same shared instance.
+
+
+
+5.  What is Spring boot Staters
+	Spring Boot starters are a set of predefined dependencies
+	
+	Spring boot-starter-parent      it provide the default configuration for spring-based application like , version , maven 
+	spring boot-maven-plugin
+	spring-boot-starter-web     	For building RESTful web applications (includes Spring MVC & embedded Tomcat)
+	spring-boot-starter-data-jpa	For database access using Spring Data JPA (includes Hibernate)
+	spring-boot-starter-security	For authentication and security features
+  
+					 
+6.  can we use only SpringBoot dependency feature and configure maven manully
+	Yes then we dont need to inherit spring-boot-dependices 
+	and manaully add all dependencies 
+	
+7. What is Springboot CLI and benifits
+		
+8.	What is Thymeleaf
+	java-based-server-side templaing used in java web Application to render dynamic web pages 
+	like we have to render database table 
+	
+9.	What is IOC or Inversion of control
+		inverting the control of creating object using new keyword  to constainer or framework.
+	
+10.	What is  of Spring Bean -Life Cycle
+	container started -> Bean Instantiated - > Dependencies Injuection 
+														|
+	custom destroy()	custom utility method	 <-Custom init () method		
+		method												
+		
+					 
+11. What is Bean Factory have you used XMLBeanFactory
+	BeanFactory is the root interface in the Spring IoC (Inversion of Control) container that manages Spring beans. 
+	It is responsible for creating, configuring, and managing bean objects.
+	
+12.	Difreence bt beanfactory and ApplicationContext
+	Both BeanFactory and ApplicationContext are Spring IoC (Inversion of Control) containers that manage beans, 
+	but ApplicationContext provides more advanced features.
+
+13.	Setter and constructore injection	
+	In Setter Injection, Spring calls a setter method to inject dependencies after creating the bean.
+
+	In Constructor Injection, Spring injects dependencies at the time of bean creation using a constructor.
+
+
+
+14.	diff @Autowired and  Inject annotation in Spring boot 
+	both  have same purpose but the main purpose @Autowired is spring specific and 
+	@Inject is Standard annotation we can use other application and framwork  also 
+
+15 . Diff Bean and Component 					 
+					 
+16.	Diff bean scopes in Spring 
+	Singletone  ->    the bean instance will be only once and same instance will  be returend by ioc container .its a default scope
+	Prototype  ->     The bean instance will be created each time when requested
+	Request  ->      the bean instance will created per HTTP request
+    Session  ->       the beanc will be created per HTTp session
+    GlobalSesion	
+
+17.	What is ORM 
+
+18.	Diff bt ORM and JDBC and Hibernate
+
+19.	What is Maven?
+	Maven is a build automation and dependency management tool for Java-based projects. 
+	It simplifies project builds, dependency management, and deployment.
+
+20. Why Use Maven?
+✔ Manages Dependencies – Automatically downloads required JAR files.
+✔ Builds Projects Easily – Compiles, tests, packages, and deploys applications.
+✔ Standardized Directory Structure – Follows a common folder structure.
+✔ Plugins Support – Provides plugins for testing, packaging, and deployment.
+✔ Integration with CI/CD – Works well with Jenkins, GitHub Actions, and other tools. 
+				
+
+
+
+21 ApplicationProperties file?
+spring.datasource.url=jdbc:mysql://localhost:3306/mydatabase
+spring.datasource.username=root
+spring.datasource.password=root
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# Enable Hibernate in Spring Boot
+spring.jpa.hibernate.ddl-auto=update  # Options: create, update, validate, none
+spring.jpa.database-platform=org.hibernate.dialect.MySQL8Dialect
+spring.jpa.show-sql=true
+
+
+
+
+
+
+
+
+
+
+1.	What is an API 
+  Applicarion Programming Interface 
+  it is fuctions or collection to communicate two applications
+  
+2.	What is REST 
+    It Stand for Representaional State Transfer
+	
+3.	What is Rest Api
+	
+4. What is Api Testing 
+
+5.	Which protocol do REST APIs use
+	REST APIs use the HTTP protocol to communicate with clients
+
+6. Which HTTP requestmethods are suppports by REST
+	GET   for get data from database
+	POST  for insert data into database 
+    PUT   for Update the data	
+    DELETE for delete data 
+
+7. Diff bt PUT , POST , PATCH
+	PUT  -> if the resource already exits, then pul will update the rseource .if not ,it will create one.
+	
+	POST  ->  Use for crating new Resource
+	
+	PATCH  -> Partial modification to a resource, update the few fields 
+	
+8.  Disadvantage of REST 
+		
+9. Advantage of REST 
+
+10.	State Some REST API Examples
+
+	Some restfull APIs
+	Google Map APITwitter API
+	Weather API
+	YouTube API
+	
+11.	Diff bt API and Web Service
+	
+	
+12.	What is URL
+
+13.	State common HTTP response status codes you might see when working with a Rest API
+    100 -> 
+	200 ->
+	300 ->
+	400 ->
+	500 ->
+	
+14.	 What is Authentication
+	
+15.	What is PayLoad
+	 
+	
+
+1.	What is  @RestController
+    @RestController is a combination of Controller and Responsebody
+	
+2.	@Entity
+3.	@Table	    
+     @Id  ,  Auto generate 
+	 @GeneratedValue(strategy = GenerationType.INDENTITY)
+	
+	
+4. RequestBody	
+	 
+************************************************** Microservices **************************************************
+
+Q1   What is Microservices?
+	Microservices is a n architecher  where the application is exposed as loosely coupled services that can be independently developed,deployed and maintained.
+	Each services performs  a unique function.
+	Each service refers as Microservices.
+	
+*   Different microservices can use diffent versions of programming language.
+*	Different microservices can use diffent  programming language.	
+*   Different microservices can use diffent architecher as well.	
+
+Q2  Why Microservices?
+
+Q3  Advantages and Disadvantage of Microservices?
+
+Q4   How does Microservices Architecture work?
+
+
+
+
+																		- - > Microservices 1 - - - - -
+	Web , Mobile,																	|								|
+  Clint       -  >       Security and Identity     - >  Api gateway ------- > Microservices 2 - - - - - |          
+	Desktop						Management   					|			|								|
+															|			- - > Microservices 3			|
+															|						|					|
+															|						|					|
+															|						|					|
+	                                                        | - - - - - - - - Server Discovery - - - - - 
+	
+	
+	
+	
+	
+	
+Q5  What is Syncronus and asyncronus?
+
+Q6  What is Spring Cloud?
+	Spring Cloud provides Spring Cloud Gateway to create Api Gateway.
+
+Q7  how microservices communicate each other?
+
+*	RestTemplate
+* 	WebClint
+*	SpringCloud Open login
+
+Q8 	What is API gateway and What problem Api Gateway Solves?
+	In a microservices architecture, an API gateway acts as a single entry point for client requests, routing them to the appropriate backend services,
+	and handling tasks like authentication, authorization, and traffic management, while also abstracting the complexity of the microservices
+	It is also use for load balancing and Security purpose.
+
+Q9 	What Problem Spring Cloud Config server Solves?
+	
+
+
+
+
+
+
+
+------------------------------------------------  New question also these question ask in tarun interview   ---------------------------------------------------------------------
+
+Q what is final or immutable 
+Q abstraction vs encapsulations
+Q what is abstraction how would you achieve it 
+
+1. singletone design parten
+primary vs qualifier in spring boot
+Monilitic and microservices
+DTO in Spring boot  Data transfer object 
+how we save file in springboot , default sixe of a file, how we informed user your file is to large?
+we have one webseite where we have two role 
+admin and user  , user can create and update the data but only admin can delete the ata how you create this in spring boot?
+
+3. index  in DB 
+
+- What happens if I use both @RestController and @Controller in the same class?
+- What happens if I use @Controller but forget to add @ResponseBody?
+- What happens if I use @RequestMapping without specifying the HTTP method?
+
+- how we can create custon annotation in our springboot appication 
+
+5. Anagram
+
+
+4. ArrayList to HashMap
+
+12. what type of collection is used list.of  like questions
+
+13. Linked vs ArrayList (Performance  every thing)
+
+14. HashMap internal working
+
+15. use balance try after java 8 in hashmap
+
+
+
+18 . Group list element by length  using Stream API
+
+
+20 . Complexity of groupingBy line
+
+21. does groupingBt iterate only onces?
+
+22. sort student class list by name and id using Stream API
+
+
+
+26. Advantage of spring boot over spring
+
+27. how to use profile in spring boot
+
+28.can spring boot connect with two database
+
+29. how to handle exception in springboot code
+
+
+
+32. inheritance vs composition which is  flexible
+
+33. Dimond problem in java
+
+34. Variable argument(varargs)
+
+35. when do you use varargs
+
+36. Defaults value of local variable
+
+37.How static variable diff from othrs
+
+38. can we overload static methods
+
+39. can a program have more than one main method
+
+40. prime number code
+
+41. == and equals which will not throw nullpointerexception
+
+42. Diff bt conroller and restcontroller
+
+43. when to use @qualifier
+
+44. fail- fast  and fail-safe iterator
+
+
+46. delete and truncat which can we rolled back
+
+47. when to use self join
+
+48. index where we use
+
+49. 
+
+
+	Can we have private variables in interface, Which version of Java support?
+	Why java has static and OR Default 
+	How Exception handled? What will happen in basic flow? Different exception starting from base class? Hierarchy as well?
+	Abstract class?
+	What are Starters in Spring boots?
+	Feature in Spring boot and Java 8, Spring boot?
+	What is @repository?
+	What do you mean by profile? How will you invoke? What is the default key name?
+	Have you used http: method -Get and post -which one is not idempotent? and why?
+	Post and put difference?
+	What is left, right and full joint in SQL 
+	Memory leaks in Java?
+	Which deployment tool used?
+	Elaborate on polymorphism and Inheritance (Types as well) concept in Java?
+	Concept of abstract class?
+	Static & default method in interfaces?
+	Stream API -Intermediate and terminal operators? Limit and skip? Differences
+	Synchronization?
+	What are starters??
+	HTTP Status course? 
+	Different annotation used?
+	What’s @ value?
+	Different components available in microservices? Explain briefly about the components as well?
+	If there is any issue is microservices, how will you trouble shoot?
+	What is Splunk? Kinds of work done using the same.
+	How will you check your log?
+	Advantages and Disadvantages of Microservices?
+	Worked on AWS? What kind of work did you do?	S3?
+	AWS –EBS? S3 difference?
+	Steps for deployment for Jenkins?
+	Docker, Git?
+	In SQL, what is group by Clause?
+	Truncate commands? Which one recoverable??
+	How do we communicate between microservices?
+	AWS-Key components?
+	Image and container -Difference?
+	How do you do Autoscaling AWS?
+	Advantages of Hibernate?
+	SQL-Left, right and full joint?
+	What is retrospective call in sprint??
+
+
+
+
+**********************************************************************
+
+Sample Response You Can Use
+"Yes, I work on a CI/CD pipeline. I manage the process where code changes are automatically built, tested, and deployed. It starts with developers committing code to Git, which triggers automated builds in TeamCity. We run unit tests, package the application, and deploy it to staging or production environments. This helps us deliver features faster and more reliably."
+
+
+🧠 What You Might Want to Highlight
+You can tailor your response based on your role:
+👨‍💻 If you're a developer:
+- "I push code to Git, and our CI/CD pipeline handles the build and test automation."
+- "I write unit and integration tests that run automatically in the pipeline."
+🛠️ If you're involved in DevOps:
+- "I configure TeamCity to trigger builds and deployments based on Git commits."
+- "I manage build agents, deployment scripts, and environment configurations."
+📦 If you're focused on deployment:
+- "I ensure that successful builds are deployed to staging or production using automated steps."
+
+🔧 Bonus: Technologies You Can Mention
+If relevant, you can name tools like:
+- Git (version control)
+- TeamCity (CI/CD orchestration)
+- Docker (containerization)
+- Kubernetes (deployment)
+- Ansible/Terraform (infrastructure automation)
+
+Q what rae class load , bootstrap and extentisal  , system ?
+Q why we use charArray for storing password why we are  not use string or char?
+- String → immutable, stays in memory, risk of exposure.
+- char → only one character, not useful for full password.
+- char[] → mutable, can be wiped after use, safer for sensitive data.
+
+Q why oops or introduceuduce  ?
+
+Q why we use enum you use any where?
+
+Q why java 8 is intruduce not tell feature ?
+
+Q what is immutable classes in java?
+
+Q how immutablilty helps multi thearding ?
+
+Q  what is serilization  & serializable and what is the use in pojos?
+
+Q Suppose you need to send a Java object over a network in  a ditributed application. what challenges might arise and
+      how would you handle them?
+	  
+Q what is singloten patter and howwe implements it ?
+
+Q how would you modified a singletone implemenation to make it thread - safe in a multi-threaded enveronment?
+
+Q  what is hashCode - equal contract? why is it important?
+
+Q if you override equals() but do not overide hashCode(),what could go worng when storing object in a hashMap?
+
+Q what happens if a hash funstion always returns the same value / how will it store values?
+
+Q what happen if a hash Function always returs the same value? how will it store values?
+
+Q if a poorly designed hash funstion cause all elements to collide in a hashMap,
+what would be the performance impact?
+
+Q what is 
+
+Q //import java.util.HashMap;
+//import java.util.Map;
+
+import java.util.*;                   what is correct why we use this explain all 
+
+Q 🔹 Java 8 Enhancements
+What are some useful methods added in Java 8 to the Collections API?
+How can you use stream() to filter or map a collection?
+What does forEach() do in Java 8?
+🔹 Real-World Scenarios
+How would you remove duplicates from a list?
+How would you implement an LRU cache in Java?
+How do you detect duplicate values in a map?
+How would you design a custom collection class?
+	  
+
+	  

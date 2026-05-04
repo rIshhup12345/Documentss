@@ -1,0 +1,470 @@
+================   Collection ================================   it intruduce java 1.2
+
+1 What is Collection 
+	Collection Framework is a combination of classes and interface, which is used to store and manipulate the data in the form of objects. 
+	It provides various classes such as ArrayList, Vector, Stack, and HashSet, etc. and interfaces such as List, Queue, Set, etc. for this purpose.
+	 Collection interface: Collection (java.util.Collection) is the primary interface, and every collection must implement this interface.
+	
+2)  What is the difference between Collection and Collections?
+*	The Collection is an interface whereas Collections is a class.
+*	The Collection interface provides the standard functionality of data structure to List, Set, and Queue. 
+	However, Collections class is to sort and synchronize the collection elements.
+*	The Collection interface provides the methods that can be used for data structure 
+	whereas Collections class provides the static methods which can be used for various operation on a collection
+	
+	
+3. Collection hiererchy 
+
+													Collection
+													    |									
+							|							|									|
+							List                      Set                              Queue										Map
+*					java.util.List;					java.util.Set;				  java.util.Queue 						java.util.Map
+*					Contains ordered elements 		Does'not define any order 	  follows FIFO approach					Represent Key, value pair
+*					May Includes duplicate 			Duplicate not allowed	      Duplicate allowed						Map interface dont support Collection 
+*					Support the index base          index base searching 		  Element adds rare end and          	Contains unique key but duplicate values
+					search,random access,esaily   	not support					  removes from front end
+					element insert any position
+					
+4. List Interface 
+    
+													List
+													    |									
+							|							|									|
+					   ArrayList                    LinkedList                            Vector										
+*										            java.util.Set;						java.util.Queue 						
+*					Contains ordered elements 		Does'not define any order 			follows FIFO approach					
+*					May Includes duplicate 			Duplicate not allowed				Duplicate allowed						 
+*					Support the index base          index base searching 			   Element adds rare end and          	
+					search,random access,esaily   	not support							removes from front end
+					
+Difference between HashMap, LinkedHashMap, and TreeMap?
+
+5) What is the difference between Comparable and Comparator?
+
+	Features       			      Comparable    										 Comparator
+
+	Definition 			     It defines natural ordering within the class. 		It defines external or custom sorting logic.
+	Method 							compareTo() 										compare()
+	Implementation 				It is implemented in the class.                  It is implemented in a separate class.
+	Sorting Criteria 				Natural order sorting                                Custom order sorting
+	Usage						It is used for a single sorting order.             It is used for multiple sorting orders.
+
+
+****************************  Common Methods (Collection Interface) 
+
+	add(element): Adds an element.
+	remove(element): Removes an element.
+	contains(element): Checks if an element exists.
+	size(): Returns the number of elements.
+	isEmpty(): Checks if the collection is empty.
+	iterator(): Returns an iterator for traversing elements.
+	addAll(collection): Adds all elements from another collection.
+	clear(): Removes all elements.
+	containsAll(collection): Checks if all elements from another collection exist.
+	removeAll(collection): Removes all elements that are also in another collection.
+	retainAll(collection): Retains only elements that are also in another collection.
+	toArray(): Returns an array containing all elements.
+
+3. Specific Class Methods
+
+ArrayList:
+	add(index, element): Inserts an element at a specific index.
+	get(index): Retrieves the element at a specific index.
+	set(index, element): Replaces the element at a specific index.
+	indexOf(element): Returns the first index of an element.
+	lastIndexOf(element): Returns the last index of an element.
+	subList(fromIndex, toIndex): Returns a sublist.
+
+		Add Element in Array List
+		
+	1.	List<Integer> list = new ArrayList<>();
+		list.add(10);
+
+	2.  ArrayList<Integer> list2 = new ArrayList<>(Arrays.asList(10,20,20));
+
+	
+LinkedList:
+		Methods for adding and removing elements from both ends (e.g., addFirst(), addLast(), removeFirst(), removeLast()).
+		
+HashSet:
+		No specific order.
+TreeSet:
+		Maintains elements in sorted order.
+HashMap:
+	put(key, value): Adds a key-value pair.
+	get(key): Retrieves the value associated with a key.
+	remove(key): Removes a key-value pair.
+	containsKey(key): Checks if a key exists.
+	containsValue(value): Checks if a value exists.
+	Collections Utility Class:
+	sort(list): Sorts a list.
+	binarySearch(list, element): Searches for an element in a sorted list.
+	reverse(list): Reverses the order of elements in a list.
+	shuffle(list): Randomly shuffles elements in a list.
+	min(collection): Returns the minimum element.
+	max(collection): Returns the maximum element.
+	copy(dest, src): Copies elements from one list to another.
+	addAll(collection, elements): Adds multiple elements to a collection.
+	
+4. Iterators
+	Used for traversing collections.
+	Provides methods like hasNext(), next(), and remove().
+	
+5. Thread-Safe Collections
+	Classes in java.util.concurrent package (e.g., ConcurrentHashMap, CopyOnWriteArrayList) provide thread-safe operations for concurrent environments. 
+							
+6  How HAshMap internally work?	
+
+  Default initial capacity of a hashmap is 16  and it incses 75 percentage when it will will more than 70%
+
+
+**HasHCollission  ((Q17))
+
+7  How does ArrayList work internally?
+
+
+8  What are the main interfaces in the Collections Framework?
+	The main interfaces in the Java Collections Framework are Collection, List, Set, Queue, and Map. 
+	
+	
+10 Performance comparison: add/remove/search in ArrayList vs LinkedList
+
+11 Difference between HashSet, LinkedHashSet, and TreeSet?
+
+12 How does HashSet ensure uniqueness?
+ 
+13 What is the role of equals() and hashCode() in Sets?
+
+14 How can i write custom ArrayList where i dont want to alow duplicate
+
+15. why set doesn't allow duplicate Element.
+	
+17 What happens when two keys have the same hashCode?
+	
+	When two keys in a hash-based data structure (like a HashMap in Java or a HashTable in other languages) have the same hashCode(), 
+	this situation is known as a hash collision. Here's what happens in that case:
+
+		1. Hash Collision Handling
+			Even though the hashCode() is the same, the keys might not be equal. So the data structure uses collision resolution techniques to handle this:
+
+			* In Java's HashMap, for example:
+				The hashCode() determines the bucket (an index in an internal array).
+				If two keys have the same hash code, they go into the same bucket.
+				Within that bucket, the map uses the equals() method to distinguish between the keys.
+			
+			2. Collision Resolution Techniques
+			There are two common strategies:
+
+				Chaining: Each bucket contains a linked list (or a balanced tree in newer Java versions if the list gets too long). New entries are added to the list/tree.
+				Open Addressing: The system probes for the next available slot in the array (used in some other hash table implementations).
+	
+	
+			  
+				Map<Key, String> map = new HashMap<>();
+				Key key1 = new Key("A");
+				Key key2 = new Key("B");
+
+				if (key1.hashCode() == key2.hashCode() && !key1.equals(key2)) {
+    			map.put(key1, "Value1");
+    			map.put(key2, "Value2");
+    			// Both entries coexist in the same bucket
+				}
+
+	********or we have same key and same value then?
+				If you insert a key-value pair where the key already exists, the new value replaces the old one.
+				If the value is also the same, the map remains unchanged.
+	
+				Map<String, String> map = new HashMap<>();
+					map.put("A", "Apple");
+					map.put("A", "Apple"); // Same key and same value
+
+				System.out.println(map); // Output: {A=Apple}
+
+	
+	
+18. What is ConcurrentHashMap and how is it different from HashMap?
+
+	ConcurrentHashMap is a thread-safe variant of HashMap introduced in Java to support concurrent access by multiple threads without locking the entire map.
+	It belongs to the java.util.concurrent package and is designed for high-performance concurrent applications.
+	
+		Feature							HashMap																		ConcurrentHashMap
+		Thread Safety					❌ Not thread-safe															✅ Thread-safe
+		Synchronization					Must be done manually (e.g., using Collections.synchronizedMap)			Built-in fine-grained locking
+		Performance in Multithreading	Poor — can lead to data inconsistency									Excellent — allows concurrent reads and segmented writes
+		Null Keys/Values				Allows one null key and multiple null values							❌ Does not allow null keys or values
+		Locking Mechanism				No locking																Uses bucket-level locking (Java 7) or lock striping (Java 8+)
+		Use Case						Single-threaded or externally synchronized environments					Multi-threaded environments needing high concurrency
+
+19.	Fail-fast vs fail-safe iterators
+
+        
+		**A Fail-Fast iterator throws a ConcurrentModificationException if the collection is modified structurally (except through the iterator itself) while iterating.
+		Like add  remove  etc.
+
+		List<String> list = new ArrayList<String>();
+		list.add("apple");
+		list.add("Mango");
+		list.add("Pineple");
+		
+		Iterator <String >iterator = list.iterator();
+		
+		while(iterator.hasNext()) {
+			String s = iterator.next();
+			System.out.println(s);
+			list.remove(1);
+		}
+		
+		//print 
+		apple  
+		Exception in thread "main" java.util.ConcurrentModificationException
+
+		Examples	ArrayList, HashMap	
+
+		**Fail-Safe Iterator
+        A Fail-Safe iterator does not throw exceptions if the collection is modified during iteration. It works on a clone or snapshot of the collection.
+
+		Examples	ConcurrentHashMap, CopyOnWriteArrayList
+
+20 How to make a collection thread-safe?
+	Using Concurrent Collections
+	Java’s java.util.concurrent package provides high-performance thread-safe collections:
+
+		Collection Type	Thread-Safe Alternative
+		List		CopyOnWriteArrayList
+		Set			ConcurrentSkipListSet
+		Map			ConcurrentHashMap
+		Queue		ConcurrentLinkedQueue
+
+21	How to sort a list of custom objects?
+	
+	✅ 1. Implementing Comparable Interface
+    If your class has a natural ordering, implement the Comparable<T> interface and override the compareTo() method.
+	
+	class Student implements Comparable<Student> {
+    String name;
+    int age;
+
+    public Student(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    @Override
+    public int compareTo(Student other) {
+        return this.age - other.age; // Sort by age
+    }
+	}
+
+		// Usage
+		List<Student> students = new ArrayList<>();
+		students.add(new Student("Alice", 22));
+		students.add(new Student("Bob", 20));
+
+		Collections.sort(students); // Uses compareTo
+
+
+22	Use of Collections.unmodifiableList() or synchronizedList()
+
+23  Write code to remove duplicates from a list.
+
+   //Using Collection
+
+        List<String> list = Arrays.asList("A", "B", "A", "C", "B");
+        Set<String> set = new HashSet<>(list);
+        List<String> uniqueList = new ArrayList<>(set);
+
+        System.out.println(uniqueList); // Output: [A, B, C] (order may vary)
+
+	//Using Java 8 Stream
+	
+        List<String> list = Arrays.asList("A", "B", "A", "C", "B");
+        List<String> uniqueList = list.stream()
+                                      .distinct()
+                                      .collect(Collectors.toList());
+
+        System.out.println(uniqueList); // Output: [A, B, C]
+
+	
+24  Sort a list of employees by salary.    ******IMP*******
+
+25  Find the frequency of elements in a list using Map. *********IMP********
+ 	
+26  Why is Map not a part of the Collection hierarchy?
+
+		The reason Map is not part of the Collection hierarchy in Java is due to fundamental 
+		differences in structure and purpose between Map and other Collection types.
+
+		Feature							Collection								Map
+		Structure						Single elements						Key-value pairs
+		Common Implementations			List, Set, Queue					HashMap, TreeMap, LinkedHashMap
+		Inherits from					Iterable								None
+		Key Methods						add(), remove(), iterator()			put(), get(), entrySet()
+
+
+27  What is the difference between ArrayList and LinkedList?
+		
+		Feature						ArrayList								LinkedList
+		Data Structure				Dynamic array						Doubly linked list
+		Access Time					Fast (O(1) for index access)		Slow (O(n) for index access)
+		Insertion/Deletion			Slow (O(n) due to shifting)			Fast (O(1) at head/tail)
+		Memory Usage				Less (stores only data)				More (stores data + pointers)
+		Iteration					Faster (better cache locality)			Slower
+		Thread Safety				Not synchronized					Not synchronized
+		
+28  When would you use LinkedList over ArrayList?
+
+		Use LinkedList when:
+
+		You need frequent insertions/deletions at the beginning or middle of the list.
+		You don’t need random access (i.e., accessing by index).
+		Memory overhead is not a concern.
+
+29  How does ArrayList work internally (resizing, capacity)?
+
+		ArrayList uses a dynamic array internally.
+		Initial capacity is usually 10.
+		When the array is full, it resizes by creating a new array with 1.5x the old capacity (in Java 8+).
+		All elements are copied to the new array.
+
+30  How is Vector different from ArrayList?
+
+		Feature						ArrayList					Vector
+		Thread Safety			❌ Not synchronized	    	Synchronized
+		Performance					Faster (no sync)		Slower (sync overhead)
+		Growth Rate					50% increase	   		Doubles in size
+		Legacy					Modern (preferred)	    	Legacy (rarely used now)
+		
+   ** Use ArrayList in single-threaded contexts.
+   ** Use Collections.synchronizedList(new ArrayList<>()) instead of Vector for thread safety.
+
+
+31	Is ArrayList thread-safe? How can you make it thread-safe?
+
+	No, ArrayList is not thread-safe in Java. It is designed for use in single-threaded environments, 
+	and if multiple threads access an ArrayList concurrently and at least one of the threads modifies it structurally, it must be synchronized externally.
+
+	Make ArrayList Thread-Safe
+
+  **Using Collections.synchronizedList()
+
+	List<String> list = Collections.synchronizedList(new ArrayList<>());
+
+
+🔹 Set Interface (HashSet, LinkedHashSet, TreeSet)
+
+
+		Interfaces that extend Set
+The Set interface is also extended by these subinterfaces:
+
+							 Set
+						|			|					//extends
+					SortedSet  NavigableSet
+		
+
+		No Specific Order: Does not maintain any specific order of elements (Exceptions: LinkedHashSet and TreeSet).
+		Allows One Null Element: Most Set implementations allow a single null element.
+		Implementation Classes: HashSet, LinkedHashSet, and TreeSet.
+		Thread-Safe Alternatives: For thread-safe operations, use ConcurrentSkipListSet or wrap a set using Collections.synchronizedSet().
+
+				
+		Feature			HashSet				LinkedHashSet				TreeSet
+		Order			Unordered			Insertion Order				Sorted Order
+		Performance		Fast (O(1))			Fast (O(1))					Slower (O(log n))
+		Allows Null		✅ Yes (1)			✅ Yes (1)					❌ No
+		Duplicates		❌ No					❌ No					❌ No
+		Use Case		Fast lookup			Ordered iteration		Sorted elements
+
+		
+		
+32	Methods in collectors’ class?
+
+33	Which Map Implements prevents memory leak?
+	WeakHashmap
+	
+34  Which interface in collection allows us to remove duplicate?
+	Set
+	
+35  Can you add two null values in hashmap
+		Yes
+	
+36	
+
+we have list of employ given  here we have id name depertment and slary so we have to find avarage salary by department    solve this using groupby in Stream
+
+
+
+
+What is ConcurrentHashMap? How is it different from HashMap?
+What is the difference between synchronizedMap and ConcurrentHashMap?
+How does ConcurrentHashMap achieve thread-safety?
+🔹 Sorting and Custom Logic
+How can you sort a List of custom objects?
+What is the difference between Comparable and Comparator?
+How do you sort a Map by keys or by values?
+🔹 Java 8 Enhancements
+What are some useful methods added in Java 8 to the Collections API?
+How can you use stream() to filter or map a collection?
+What does forEach() do in Java 8?
+🔹 Real-World Scenarios
+How would you remove duplicates from a list?
+How would you implement an LRU cache in Java?
+How do you detect duplicate values in a map?
+How would you design a custom collection class?
+🔹 Edge Cases & Internals
+What happens if two keys have the same hash code in HashMap?
+What happens if your equals() and hashCode() are inconsistent?
+Can we store null keys/values in HashMap, Hashtable, TreeMap?
+🔹 Miscellaneous
+What are weak collections (WeakHashMap, etc.)?
+What is EnumMap? When would you use it?
+Explain fail-fast vs fail-safe iterators.
+What is the Collections.unmodifiableList()?
+What are the benefits of using the Collections API?
+DIFF bt hashSet and TreeSet
+
+ArrayList questions
+
+1.diff bt Aray and arraylist
+2.diff bt arraylist linkedlist
+3.diff between ArrayList and vector
+4.explain how arraylist grows
+5.explain perfromation of an arraylist
+
+  
+24. SnowFall and Scram Master 
+
+	❄️ Snowfall (Waterfall) vs Agile (Scrum) – Real-Life Analogy
+		Imagine Building a House
+		Waterfall (Snowfall):
+		You plan everything upfront: design, materials, budget, timeline.
+		You build step-by-step: foundation → walls → roof → interiors.
+		You see the final result only at the end.
+		If you want to change the kitchen layout after the roof is done, it’s very hard and costly.
+
+	✅ Best for: Projects with fixed requirements and little change expected.
+
+	🔹 Agile (Scrum):
+		You build the house room by room, getting feedback after each room.
+		You might build the kitchen first, show it to the owner, and adjust based on feedback.
+		You can change plans mid-way if the owner wants a bigger living room.
+
+	✅ Best for: Projects where requirements evolve or are unclear at the start.
+	
+	👨‍✈️ Scrum Master – Real-Life Example
+		🎯 Role: Think of the Scrum Master as a sports coach.
+		They don’t play the game, but they guide the team.
+		They remove obstacles (like a coach ensuring players have the right gear and no distractions).
+		They facilitate meetings, keep the team focused, and ensure everyone follows the rules of the game (Scrum framework).
+		They protect the team from outside interruptions (like a coach shielding players from media during practice).
+		
+		
+
+
+-----------------------DSA ----------------------------------------
+
+About 
+Syntex
+operation
+time complexity
+pattern		

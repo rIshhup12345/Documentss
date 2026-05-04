@@ -1,0 +1,189 @@
+Q diff bewteeen count(*) and Count(1) and Count(column name)
+
+Types of DATABASE 
+
+Relational  
+SQL ,MYSQl , SQL server , oracle ,postgreSQL
+                 
+NON - Relational
+MOngoDB
+
+
+1.	What is SQL
+	Structured Query Language
+	
+	SQL is a programming language used to interact with relational database.
+	
+	it is use to perform CRUD operation:
+	Create , Read ,Update ,Delete
+	
+	SEQUEL Structured English query language
+	or  both same
+	SQL Structured Query Language
+	
+	
+2 How to create Practice database
+		Create database Practice; 
+		
+		create database if not Exists Practice      -->   create when already not present in database
+		
+		Drop database Practice                      --> for delete database
+		
+		drop database if  Exists Practice
+		
+3	How to create Table inside database
+	Create Table Student(
+	id int Primary KEY,
+	name varchar(10),
+	age int not null
+	);
+	
+4.	How to insert into table
+		insert into Practice VALUES (1,"Rishabh",24);
+		
+		insert into Practice VALUES (2,"rohit",23),
+									(3,"yogesh",25);
+					
+5.	How to print all Data present in table
+	SELECT * FROM Practice;
+	
+6. 	DATATYPES	
+	
+	Char String (0-255)  like  "Country"	
+	varchar  String (0-255)  Like "Pune" 
+	INT 
+	TINYINT    
+	
+7.	diff bt Char and Varchar      TINYINT and Boolean
+
+8.	Types of SQL commands
+	DDL (Data Defination language)  creat , alter , rename , truncate & drop
+	
+	DQL (data Query language)  select
+	
+	DML ( Data Manipulation language)  insert ,update ,delete 
+	
+	DCL (Data control language ) Grand and revoke permission to user
+	
+	TCL (Transaction Control language ) start transcation , commit , rollback.
+	
+	
+9.	Keys  
+	
+	Primary Key -> it is a unique key ,There is only 1 PK and it should be not null.
+	                                                                               
+	Foreign Key -> Maintains Relationships – It links two tables, typically a parent (primary key) and a child (foreign key).
+						table have multiple Foreign key , Foreign key can have duplicate and null value.
+						
+10. Constraints 
+	Sql constraints are used to specify rules for data in a table.
+	
+	NOT NULL  -> Column cannot have null value
+	
+	UNIQUE    -> All values in a column are deferent
+	
+	CHECK     -> like this condition agr      (Constraints check (age>=18) 
+
+	PRIMARY KEY -> make a column unique and not null.
+	
+**  wecan create 2 column as a primary key
+
+11.	how to create foreign key 
+		CREATE TABLE temp1(
+		cust_id int ,					      (another table column name )
+		Foreign key (cust_id) reference customer (id)
+		(Constraints check (age>=18) 
+		);
+		
+12.	How to add default value in a column
+	salary int default 2500
+	
+13.	Operators 
+
+		Between  (select for a given range)
+		select * from temp where age between 10 to 50;
+		
+		in  ( matches any value in the list )
+		select * from temp where city in ("Mumbai" , "Pune");
+		
+		NOT 
+		select * from temp where city not in ("Mumbai" , "pune");
+		
+		
+		LIMIT Clause
+		
+		select * from temp where age > 1limit 7;
+		
+14  Order By , Group By  having clause
+
+     Group By name       - > group of same name 
+
+    order by marks ASC ;     it have ASC and DESC
+	
+	 Having  clause use of add condition on Group by 
+	 
+	 Select city  , count (name)
+	 from temp
+	 group by city 
+	 Having max(marks)>90;
+	 
+15. general order 
+	
+	SELECT 			city
+	FROM 			temp
+	WHERE			age > 5
+    GROUP 			BY city
+    HAVING			max(salary)>2000
+    ORDER BY  		name ASC;	
+	
+16.	  how to update 
+
+      update temp 
+	  set name = 'Rishabh"
+      where age = 24;	  
+
+17.	what is safe mode
+		for remove safe mode
+		
+		SET SQL_SAFE_UPDATES=0;
+		
+18. cascading for FK
+	Create table Student (
+	id int PRIMARY KEY,
+	courseid int ,
+	foreign ket courseid reference temp(id)
+	ON DELETE CASCADE
+	ON UPDATE CASCADE
+	);
+	
+19. add COLUMN  in already create table
+   
+    Alter table Temp 
+    add column salary int not null deflaut 19;
+
+	Modified column 
+	
+	Alter column salary
+	Modify salary varcharchar(2)
+	
+	change column name 
+	Alter table student 
+	change salary salary_dep int;
+	
+	Drop column
+	Alter table student 
+	drop column salary;
+	
+	Rename table
+	Alter table student 
+	Rename to stud;
+	
+	
+20.	 what is drop truncate delete 
+		drop delete the table 
+		truncate delete data inside the table
+		delete use for delete rows 
+		
+21.  Join 
+		
+Q22 . what is inline query	
